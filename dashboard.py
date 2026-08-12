@@ -17,13 +17,232 @@ import flet as ft
 
 
 APP_NAME = "ZenFlow"
-REMINDER_OPTIONS = {
-    "none": (None, "不提醒"),
-    "0": (0, "到期时"),
-    "10": (10, "提前 10 分钟"),
-    "60": (60, "提前 1 小时"),
-    "1440": (1440, "提前 1 天"),
+LANGUAGES = ("zh", "en")
+TRANSLATIONS = {
+    "zh": {
+        "app_title": "ZenFlow 任务看板",
+        "dashboard_title": "我的任务看板",
+        "lists_subtitle": "Dashboard / 专注当下",
+        "calendar_subtitle": "Calendar / 本地日程",
+        "completed_subtitle": "Completed / 每日回顾",
+        "lists_view": "清单视图",
+        "calendar_view": "本地日历",
+        "completed_view": "已完成计划",
+        "settings": "设置",
+        "new_list": "新建清单",
+        "no_lists": "还没有清单",
+        "edit_task": "编辑任务",
+        "drag_to_reorder": "拖动排序",
+        "delete_task": "删除任务",
+        "completed_suffix": "完成",
+        "uncategorized": "未分类",
+        "open_separate": "在独立窗口打开",
+        "list_name_color": "清单名称与颜色",
+        "delete_list": "删除清单",
+        "completed_summary": "已完成 {completed} / {total}",
+        "no_tasks": "还没有任务",
+        "add_task_hint": "添加新任务，按 Enter 保存",
+        "add_task": "添加任务",
+        "independent_event": "独立日程",
+        "completed": "完成",
+        "missing_time": "未记录时间",
+        "completed_count": "完成 {count} 项",
+        "older_completed": "较早完成",
+        "item_count": "{count} 项",
+        "legacy_completion_note": "这些历史记录没有保存完成时间",
+        "no_completed": "还没有已完成的计划",
+        "total_completed": "共完成 {count} 项",
+        "recorded_days": "记录于 {count} 天",
+        "all_scheduled": "所有任务都已安排",
+        "unscheduled": "待安排",
+        "drag_to_schedule": "拖到日期完成排期",
+        "more_items": "还有 {count} 项",
+        "previous_month": "上个月",
+        "next_month": "下个月",
+        "today": "今天",
+        "all_day": "全天",
+        "empty_day": "这一天没有安排",
+        "day_plan": "当天计划",
+        "new_event": "新建日程",
+        "list_deleted": "这个清单已被删除",
+        "close_window": "关闭窗口",
+        "standalone_list": "独立清单",
+        "global_settings": "全局设置",
+        "task_content": "任务内容",
+        "set_date": "设置日期",
+        "clear_date": "清除日期",
+        "reminder": "提醒",
+        "select_task_date": "选择任务日期",
+        "select_task_time": "选择任务时间",
+        "cancel": "取消",
+        "confirm": "确定",
+        "task_required": "请输入任务内容",
+        "date_time": "日期与时间",
+        "reminder_runtime": "提醒会在 ZenFlow 运行时于本机触发",
+        "save": "保存",
+        "event_title": "日程标题",
+        "notes": "备注",
+        "linked_list": "所属清单",
+        "no_linked_list": "无清单（独立日程）",
+        "event_color": "日程颜色",
+        "all_day_event": "全天日程",
+        "select_event_date": "选择日程日期",
+        "start_time": "开始时间",
+        "end_time": "结束时间",
+        "event_required": "请输入日程标题",
+        "end_after_start": "结束时间必须晚于开始时间",
+        "delete_event": "删除日程",
+        "edit_event": "编辑日程",
+        "reminder_many": "有 {count} 项任务到达提醒时间",
+        "list_name": "清单名称",
+        "color_meaning": "颜色含义：{meaning}",
+        "list_name_required": "请输入清单名称",
+        "edit_list": "编辑清单",
+        "create_list": "创建新清单",
+        "list_color": "清单颜色",
+        "light": "明亮",
+        "dark": "黑暗",
+        "language": "界面语言",
+        "chinese": "中文",
+        "english": "English",
+        "color_meaning_label": "颜色含义",
+        "appearance": "外观模式",
+        "color_labels": "颜色代表",
+        "local_data": "本地数据",
+        "backup_now": "立即备份",
+        "open_data_folder": "打开数据目录",
+        "apply": "应用",
+        "backup_created": "已备份到 {path}",
+        "delete_list_question": "删除清单？",
+        "delete_list_message": "“{title}”及其中的任务都会被删除。",
+        "delete": "删除",
+        "reminder_none": "不提醒",
+        "reminder_due": "到期时",
+        "reminder_10": "提前 10 分钟",
+        "reminder_60": "提前 1 小时",
+        "reminder_1440": "提前 1 天",
+    },
+    "en": {
+        "app_title": "ZenFlow Task Dashboard",
+        "dashboard_title": "My Task Dashboard",
+        "lists_subtitle": "Dashboard / Happy Focus",
+        "calendar_subtitle": "Calendar / Local Schedule",
+        "completed_subtitle": "Completed / Daily Review",
+        "lists_view": "Lists",
+        "calendar_view": "Calendar",
+        "completed_view": "Completed plans",
+        "settings": "Settings",
+        "new_list": "New list",
+        "no_lists": "No lists yet",
+        "edit_task": "Edit task",
+        "drag_to_reorder": "Drag to reorder",
+        "delete_task": "Delete task",
+        "completed_suffix": "completed",
+        "uncategorized": "Uncategorized",
+        "open_separate": "Open in a separate window",
+        "list_name_color": "List name and color",
+        "delete_list": "Delete list",
+        "completed_summary": "Completed {completed} / {total}",
+        "no_tasks": "No tasks yet",
+        "add_task_hint": "Add a task and press Enter",
+        "add_task": "Add task",
+        "independent_event": "Independent event",
+        "completed": "Completed",
+        "missing_time": "Time not recorded",
+        "completed_count": "{count} completed",
+        "older_completed": "Earlier completions",
+        "item_count": "{count} items",
+        "legacy_completion_note": "These older records do not include completion times",
+        "no_completed": "No completed plans yet",
+        "total_completed": "{count} completed in total",
+        "recorded_days": "Recorded across {count} days",
+        "all_scheduled": "All tasks are scheduled",
+        "unscheduled": "Unscheduled",
+        "drag_to_schedule": "Drag onto a date to schedule",
+        "more_items": "{count} more",
+        "previous_month": "Previous month",
+        "next_month": "Next month",
+        "today": "Today",
+        "all_day": "All day",
+        "empty_day": "Nothing scheduled for this day",
+        "day_plan": "Day plan",
+        "new_event": "New event",
+        "list_deleted": "This list has been deleted",
+        "close_window": "Close window",
+        "standalone_list": "Standalone list",
+        "global_settings": "Global settings",
+        "task_content": "Task",
+        "set_date": "Set date",
+        "clear_date": "Clear date",
+        "reminder": "Reminder",
+        "select_task_date": "Select task date",
+        "select_task_time": "Select task time",
+        "cancel": "Cancel",
+        "confirm": "OK",
+        "task_required": "Enter a task",
+        "date_time": "Date and time",
+        "reminder_runtime": "Reminders are shown locally while ZenFlow is running",
+        "save": "Save",
+        "event_title": "Event title",
+        "notes": "Notes",
+        "linked_list": "List",
+        "no_linked_list": "No list (independent event)",
+        "event_color": "Event color",
+        "all_day_event": "All-day event",
+        "select_event_date": "Select event date",
+        "start_time": "Start time",
+        "end_time": "End time",
+        "event_required": "Enter an event title",
+        "end_after_start": "End time must be later than start time",
+        "delete_event": "Delete event",
+        "edit_event": "Edit event",
+        "reminder_many": "{count} tasks have reached their reminder time",
+        "list_name": "List name",
+        "color_meaning": "Color meaning: {meaning}",
+        "list_name_required": "Enter a list name",
+        "edit_list": "Edit list",
+        "create_list": "Create a new list",
+        "list_color": "List color",
+        "light": "Light",
+        "dark": "Dark",
+        "language": "Language",
+        "chinese": "中文",
+        "english": "English",
+        "color_meaning_label": "Color meaning",
+        "appearance": "Appearance",
+        "color_labels": "Color labels",
+        "local_data": "Local data",
+        "backup_now": "Back up now",
+        "open_data_folder": "Open data folder",
+        "apply": "Apply",
+        "backup_created": "Backup created in {path}",
+        "delete_list_question": "Delete list?",
+        "delete_list_message": "\"{title}\" and all of its tasks will be deleted.",
+        "delete": "Delete",
+        "reminder_none": "No reminder",
+        "reminder_due": "At due time",
+        "reminder_10": "10 minutes before",
+        "reminder_60": "1 hour before",
+        "reminder_1440": "1 day before",
+    },
 }
+
+
+def tr(language, key, **values):
+    language = language if language in LANGUAGES else "zh"
+    return TRANSLATIONS[language].get(key, TRANSLATIONS["zh"].get(key, key)).format(
+        **values
+    )
+
+
+def reminder_options(language):
+    return {
+        "none": (None, tr(language, "reminder_none")),
+        "0": (0, tr(language, "reminder_due")),
+        "10": (10, tr(language, "reminder_10")),
+        "60": (60, tr(language, "reminder_60")),
+        "1440": (1440, tr(language, "reminder_1440")),
+    }
 
 
 def app_data_dir():
@@ -106,6 +325,7 @@ def _default_data():
         "version": 4,
         "settings": {
             "theme": "dark",
+            "language": "zh",
             "color_meanings": deepcopy(DEFAULT_COLOR_MEANINGS),
         },
         "lists": [
@@ -146,11 +366,19 @@ def _parse_datetime(value):
     return parsed
 
 
-def format_due_time(value, now=None):
+def format_due_time(value, now=None, language="zh"):
     due_at = _parse_datetime(value)
     if due_at is None:
         return ""
     now = now or datetime.now().astimezone()
+    if language == "en":
+        if due_at.date() == now.date():
+            return f"Today {due_at:%H:%M}"
+        if due_at.date() == now.date() + timedelta(days=1):
+            return f"Tomorrow {due_at:%H:%M}"
+        if due_at.year == now.year:
+            return f"{due_at:%b %d, %H:%M}"
+        return f"{due_at:%Y-%m-%d %H:%M}"
     if due_at.date() == now.date():
         return f"今天 {due_at:%H:%M}"
     if due_at.date() == now.date() + timedelta(days=1):
@@ -167,7 +395,7 @@ def is_task_overdue(task, now=None):
     return due_at < (now or datetime.now().astimezone())
 
 
-def format_completion_time(value):
+def format_completion_time(value, language="zh"):
     if not value:
         return ""
     try:
@@ -175,6 +403,12 @@ def format_completion_time(value):
     except (TypeError, ValueError):
         return ""
     now = datetime.now(completed_at.tzinfo) if completed_at.tzinfo else datetime.now()
+    if language == "en":
+        if completed_at.date() == now.date():
+            return f"Today {completed_at:%H:%M}"
+        if completed_at.year == now.year:
+            return f"{completed_at:%b %d, %H:%M}"
+        return f"{completed_at:%Y-%m-%d %H:%M}"
     if completed_at.date() == now.date():
         return f"今天 {completed_at:%H:%M}"
     if completed_at.year == now.year:
@@ -247,6 +481,9 @@ class TaskStore:
         theme = raw_settings.get("theme", "dark")
         if theme not in THEMES:
             theme = "dark"
+        language = raw_settings.get("language", "zh")
+        if language not in LANGUAGES:
+            language = "zh"
 
         raw_meanings = raw_settings.get("color_meanings", {})
         if not isinstance(raw_meanings, dict):
@@ -379,7 +616,11 @@ class TaskStore:
 
         return {
             "version": 4,
-            "settings": {"theme": theme, "color_meanings": meanings},
+            "settings": {
+                "theme": theme,
+                "language": language,
+                "color_meanings": meanings,
+            },
             "lists": normalized_lists,
             "events": normalized_events,
         }
@@ -747,7 +988,14 @@ class TaskStore:
                     claimed.append(
                         {
                             "list_title": (
-                                linked_list["title"] if linked_list else "独立日程"
+                                linked_list["title"]
+                                if linked_list
+                                else tr(
+                                    self.data.get("settings", {}).get(
+                                        "language", "zh"
+                                    ),
+                                    "independent_event",
+                                )
                             ),
                             "task_text": event["title"],
                             "due_at": event["start_at"],
@@ -766,10 +1014,15 @@ class TaskStore:
 
         self._transaction(mutation)
 
-    def update_settings(self, theme, meanings):
+    def update_settings(self, theme, meanings, language=None):
         def mutation(data):
             data["settings"] = {
                 "theme": theme if theme in THEMES else "dark",
+                "language": (
+                    language
+                    if language in LANGUAGES
+                    else data.get("settings", {}).get("language", "zh")
+                ),
                 "color_meanings": {
                     key: str(meanings.get(key, "")).strip() for key in COLOR_KEYS
                 },
@@ -779,7 +1032,9 @@ class TaskStore:
 
 
 class TaskItem(ft.Container):
-    def __init__(self, task, colors, accent_color, on_toggle, on_edit, on_delete):
+    def __init__(
+        self, task, colors, accent_color, on_toggle, on_edit, on_delete, language="zh"
+    ):
         super().__init__()
         completed = task["completed"]
         self.task_id = task["id"]
@@ -797,7 +1052,7 @@ class TaskItem(ft.Container):
             icon=ft.Icons.EDIT_ROUNDED,
             icon_color=colors["muted"],
             icon_size=15,
-            tooltip="编辑任务",
+            tooltip=tr(language, "edit_task"),
             opacity=0,
             animate_opacity=180,
             visual_density="compact",
@@ -809,20 +1064,20 @@ class TaskItem(ft.Container):
                 size=17,
                 color=colors["subtle"],
             ),
-            tooltip="拖动排序",
+            tooltip=tr(language, "drag_to_reorder"),
         )
         self.delete_button = ft.IconButton(
             icon=ft.Icons.DELETE_OUTLINE_ROUNDED,
             icon_color=colors["muted"],
             icon_size=16,
-            tooltip="删除任务",
+            tooltip=tr(language, "delete_task"),
             opacity=0,
             animate_opacity=180,
             visual_density="compact",
             on_click=lambda _: self.on_delete(self.task_id),
         )
         self.on_hover = self._show_delete_button
-        completion_label = format_completion_time(task.get("completed_at"))
+        completion_label = format_completion_time(task.get("completed_at"), language)
         completion_control = ft.Row(
             controls=[
                 ft.Icon(
@@ -831,7 +1086,7 @@ class TaskItem(ft.Container):
                     color=accent_color,
                 ),
                 ft.Text(
-                    f"{completion_label} 完成",
+                    f"{completion_label} {tr(language, 'completed_suffix')}",
                     size=10,
                     color=colors["muted"],
                     no_wrap=True,
@@ -840,7 +1095,7 @@ class TaskItem(ft.Container):
             spacing=3,
             visible=bool(completed and completion_label),
         )
-        due_label = format_due_time(task.get("due_at"))
+        due_label = format_due_time(task.get("due_at"), language=language)
         due_control = ft.Row(
             controls=[
                 ft.Icon(
@@ -936,10 +1191,13 @@ class TodoListCard(ft.Container):
         self.on_delete_task = on_delete_task
 
         theme_name = settings["theme"]
+        language = settings.get("language", "zh")
         colors = theme_tokens(theme_name)
         color_key = todo_list["color_key"]
         palette = colors["palette"][color_key]
-        meaning = settings["color_meanings"].get(color_key, "") or "未分类"
+        meaning = settings["color_meanings"].get(color_key, "") or tr(
+            language, "uncategorized"
+        )
 
         self.col = 12 if standalone else {"xs": 12, "sm": 12, "md": 6, "lg": 4}
         self.bgcolor = palette["card"]
@@ -957,7 +1215,7 @@ class TodoListCard(ft.Container):
                     icon=ft.Icons.OPEN_IN_NEW_ROUNDED,
                     icon_color=colors["muted"],
                     icon_size=17,
-                    tooltip="在独立窗口打开",
+                    tooltip=tr(language, "open_separate"),
                     visual_density="compact",
                     on_click=lambda _: on_open_list(todo_list["id"]),
                 )
@@ -968,7 +1226,7 @@ class TodoListCard(ft.Container):
                     icon=ft.Icons.PALETTE_OUTLINED,
                     icon_color=colors["muted"],
                     icon_size=17,
-                    tooltip="清单名称与颜色",
+                    tooltip=tr(language, "list_name_color"),
                     visual_density="compact",
                     on_click=lambda _: on_edit_list(todo_list["id"]),
                 )
@@ -979,7 +1237,7 @@ class TodoListCard(ft.Container):
                     icon=ft.Icons.DELETE_SWEEP_OUTLINED,
                     icon_color=colors["muted"],
                     icon_size=17,
-                    tooltip="删除清单",
+                    tooltip=tr(language, "delete_list"),
                     visual_density="compact",
                     on_click=lambda _: on_delete_list(todo_list["id"]),
                 )
@@ -999,6 +1257,7 @@ class TodoListCard(ft.Container):
                 lambda task_id, list_id=todo_list["id"]: on_delete_task(
                     list_id, task_id
                 ),
+                language,
             )
             for task in todo_list["tasks"]
         ]
@@ -1019,11 +1278,15 @@ class TodoListCard(ft.Container):
         )
         total = len(todo_list["tasks"])
         completed = sum(task["completed"] for task in todo_list["tasks"])
-        summary = f"已完成 {completed} / {total}" if total else "还没有任务"
+        summary = (
+            tr(language, "completed_summary", completed=completed, total=total)
+            if total
+            else tr(language, "no_tasks")
+        )
         progress = completed / total if total else 0
 
         self.input_field = ft.TextField(
-            hint_text="添加新任务，按 Enter 保存",
+            hint_text=tr(language, "add_task_hint"),
             border="underline",
             text_size=13,
             border_color=colors["border"],
@@ -1091,7 +1354,7 @@ class TodoListCard(ft.Container):
                         ft.IconButton(
                             icon=ft.Icons.ADD_ROUNDED,
                             icon_color=palette["accent"],
-                            tooltip="添加任务",
+                            tooltip=tr(language, "add_task"),
                             visual_density="compact",
                             on_click=self._add_task,
                         ),
@@ -1136,6 +1399,13 @@ class ZenFlowApp:
     def colors(self):
         return theme_tokens(self.settings["theme"])
 
+    @property
+    def language(self):
+        return self.settings.get("language", "zh")
+
+    def t(self, key, **values):
+        return tr(self.language, key, **values)
+
     def _configure_page(self):
         colors = self.colors
         self.page.title = (
@@ -1143,7 +1413,7 @@ class ZenFlowApp:
             if self.list_id and any(
                 item["id"] == self.list_id for item in self.store.data["lists"]
             )
-            else "ZenFlow 任务看板"
+            else self.t("app_title")
         )
         self.page.theme_mode = self.settings["theme"]
         self.page.padding = 16
@@ -1212,17 +1482,13 @@ class ZenFlowApp:
                         ft.Column(
                             controls=[
                                 ft.Text(
-                                    "我的任务看板",
+                                    self.t("dashboard_title"),
                                     size=26,
                                     weight="bold",
                                     color=colors["text"],
                                 ),
                                 ft.Text(
-                                    {
-                                        "lists": "Dashboard / Happy Focus",
-                                        "calendar": "Calendar / Local Schedule",
-                                        "completed": "Completed / Daily Review",
-                                    }[self.dashboard_view],
+                                    self.t(f"{self.dashboard_view}_subtitle"),
                                     color=colors["primary"],
                                     weight="w500",
                                 ),
@@ -1248,7 +1514,7 @@ class ZenFlowApp:
                                 if self.dashboard_view == "lists"
                                 else None
                             ),
-                            tooltip="清单视图",
+                            tooltip=self.t("lists_view"),
                             visual_density="compact",
                             on_click=lambda _: self._set_dashboard_view("lists"),
                         ),
@@ -1264,7 +1530,7 @@ class ZenFlowApp:
                                 if self.dashboard_view == "calendar"
                                 else None
                             ),
-                            tooltip="本地日历",
+                            tooltip=self.t("calendar_view"),
                             visual_density="compact",
                             on_click=lambda _: self._set_dashboard_view("calendar"),
                         ),
@@ -1280,19 +1546,19 @@ class ZenFlowApp:
                                 if self.dashboard_view == "completed"
                                 else None
                             ),
-                            tooltip="已完成计划",
+                            tooltip=self.t("completed_view"),
                             visual_density="compact",
                             on_click=lambda _: self._set_dashboard_view("completed"),
                         ),
                         ft.IconButton(
                             icon=ft.Icons.SETTINGS_ROUNDED,
                             icon_color=colors["muted"],
-                            tooltip="设置",
+                            tooltip=self.t("settings"),
                             visual_density="compact",
                             on_click=lambda _: self.open_settings_dialog(),
                         ),
                         ft.Button(
-                            content="新建清单",
+                            content=self.t("new_list"),
                             icon=ft.Icons.ADD,
                             bgcolor=colors["primary"],
                             color="white",
@@ -1333,7 +1599,7 @@ class ZenFlowApp:
                                     size=36,
                                     color=colors["subtle"],
                                 ),
-                                ft.Text("还没有清单", size=16, color=colors["muted"]),
+                                ft.Text(self.t("no_lists"), size=16, color=colors["muted"]),
                             ],
                             horizontal_alignment="center",
                         ),
@@ -1394,7 +1660,9 @@ class ZenFlowApp:
                     "id": event["id"],
                     "list_id": event.get("list_id"),
                     "list_title": (
-                        linked_list["title"] if linked_list else "独立日程"
+                        linked_list["title"]
+                        if linked_list
+                        else self.t("independent_event")
                     ),
                     "title": event["title"],
                     "color_key": (
@@ -1476,7 +1744,9 @@ class ZenFlowApp:
                                     color=colors["text"],
                                 ),
                                 ft.Text(
-                                    "完成" if completed_at else "未记录时间",
+                                    self.t("completed")
+                                    if completed_at
+                                    else self.t("missing_time"),
                                     size=9,
                                     color=colors["muted"],
                                     text_align="right",
@@ -1500,7 +1770,11 @@ class ZenFlowApp:
                 on_click=lambda _, current=item: self._edit_calendar_item(current),
             )
 
-        weekdays = ("星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日")
+        weekdays = (
+            ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+            if self.language == "en"
+            else ("星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日")
+        )
         day_cards = []
         for completed_day in sorted(groups, reverse=True):
             day_items = groups[completed_day]
@@ -1518,7 +1792,11 @@ class ZenFlowApp:
                                     ft.Column(
                                         controls=[
                                             ft.Text(
-                                                f"{completed_day.year} 年 {completed_day.month} 月 {completed_day.day} 日",
+                                                (
+                                                    completed_day.strftime("%B %d, %Y")
+                                                    if self.language == "en"
+                                                    else f"{completed_day.year} 年 {completed_day.month} 月 {completed_day.day} 日"
+                                                ),
                                                 size=17,
                                                 weight="bold",
                                                 color=colors["text"],
@@ -1533,7 +1811,7 @@ class ZenFlowApp:
                                         expand=True,
                                     ),
                                     ft.Text(
-                                        f"完成 {len(day_items)} 项",
+                                        self.t("completed_count", count=len(day_items)),
                                         size=11,
                                         color=colors["primary"],
                                     ),
@@ -1564,21 +1842,21 @@ class ZenFlowApp:
                             ft.Row(
                                 controls=[
                                     ft.Text(
-                                        "较早完成",
+                                        self.t("older_completed"),
                                         size=17,
                                         weight="bold",
                                         color=colors["text"],
                                         expand=True,
                                     ),
                                     ft.Text(
-                                        f"{len(without_time)} 项",
+                                        self.t("item_count", count=len(without_time)),
                                         size=11,
                                         color=colors["muted"],
                                     ),
                                 ]
                             ),
                             ft.Text(
-                                "这些历史记录没有保存完成时间",
+                                self.t("legacy_completion_note"),
                                 size=10,
                                 color=colors["muted"],
                             ),
@@ -1604,7 +1882,7 @@ class ZenFlowApp:
                                 size=34,
                                 color=colors["subtle"],
                             ),
-                            ft.Text("还没有已完成的计划", size=14, color=colors["muted"]),
+                            ft.Text(self.t("no_completed"), size=14, color=colors["muted"]),
                         ],
                         horizontal_alignment="center",
                     ),
@@ -1628,13 +1906,13 @@ class ZenFlowApp:
                                 color=colors["primary"],
                             ),
                             ft.Text(
-                                f"共完成 {len(completed_items)} 项",
+                                self.t("total_completed", count=len(completed_items)),
                                 size=13,
                                 weight="w600",
                                 color=colors["text"],
                             ),
                             ft.Text(
-                                f"记录于 {dated_count} 天",
+                                self.t("recorded_days", count=dated_count),
                                 size=11,
                                 color=colors["muted"],
                             ),
@@ -1707,7 +1985,11 @@ class ZenFlowApp:
                     "kind": "event",
                     "id": event["id"],
                     "list_id": event.get("list_id"),
-                    "list_title": todo_list["title"] if todo_list else "独立日程",
+                    "list_title": (
+                        todo_list["title"]
+                        if todo_list
+                        else self.t("independent_event")
+                    ),
                     "title": event["title"],
                     "notes": event.get("notes", ""),
                     "color_key": (
@@ -1907,7 +2189,7 @@ class ZenFlowApp:
                     content=ft.Column(
                         controls=[
                             ft.Icon(ft.Icons.EVENT_AVAILABLE_ROUNDED, color=colors["subtle"]),
-                            ft.Text("所有任务都已安排", size=11, color=colors["muted"]),
+                            ft.Text(self.t("all_scheduled"), size=11, color=colors["muted"]),
                         ],
                         horizontal_alignment="center",
                     ),
@@ -1925,7 +2207,7 @@ class ZenFlowApp:
                         ft.Row(
                             controls=[
                                 ft.Icon(ft.Icons.INBOX_ROUNDED, color=colors["primary"], size=19),
-                                ft.Text("待安排", size=16, weight="bold", color=colors["text"]),
+                                ft.Text(self.t("unscheduled"), size=16, weight="bold", color=colors["text"]),
                                 ft.Text(
                                     str(len(self._unscheduled_tasks())),
                                     size=10,
@@ -1934,7 +2216,7 @@ class ZenFlowApp:
                             ],
                             spacing=7,
                         ),
-                        ft.Text("拖到日期完成排期", size=10, color=colors["muted"]),
+                        ft.Text(self.t("drag_to_schedule"), size=10, color=colors["muted"]),
                         ft.Divider(height=8, color=colors["border"]),
                         ft.Column(
                             controls=pool_controls,
@@ -1964,7 +2246,11 @@ class ZenFlowApp:
                     expand=True,
                     alignment=ft.Alignment.CENTER,
                 )
-                for label in ("一", "二", "三", "四", "五", "六", "日")
+                for label in (
+                    ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+                    if self.language == "en"
+                    else ("一", "二", "三", "四", "五", "六", "日")
+                )
             ],
             spacing=4,
         )
@@ -1989,7 +2275,7 @@ class ZenFlowApp:
                 if len(day_items) > 2:
                     item_controls.append(
                         ft.Text(
-                            f"还有 {len(day_items) - 2} 项",
+                            self.t("more_items", count=len(day_items) - 2),
                             size=8,
                             color="white" if selected else colors["muted"],
                         )
@@ -2051,11 +2337,15 @@ class ZenFlowApp:
                         controls=[
                             ft.IconButton(
                                 icon=ft.Icons.CHEVRON_LEFT_ROUNDED,
-                                tooltip="上个月",
+                                tooltip=self.t("previous_month"),
                                 on_click=lambda _: self._change_calendar_month(-1),
                             ),
                             ft.Text(
-                                f"{self.calendar_month.year} 年 {self.calendar_month.month} 月",
+                                (
+                                    self.calendar_month.strftime("%B %Y")
+                                    if self.language == "en"
+                                    else f"{self.calendar_month.year} 年 {self.calendar_month.month} 月"
+                                ),
                                 size=18,
                                 weight="bold",
                                 color=colors["text"],
@@ -2064,10 +2354,10 @@ class ZenFlowApp:
                             ),
                             ft.IconButton(
                                 icon=ft.Icons.CHEVRON_RIGHT_ROUNDED,
-                                tooltip="下个月",
+                                tooltip=self.t("next_month"),
                                 on_click=lambda _: self._change_calendar_month(1),
                             ),
-                            ft.TextButton("今天", on_click=lambda _: self._go_to_today()),
+                            ft.TextButton(self.t("today"), on_click=lambda _: self._go_to_today()),
                         ],
                         vertical_alignment="center",
                     ),
@@ -2086,7 +2376,7 @@ class ZenFlowApp:
         agenda_items = []
         for item in self._calendar_items(self.calendar_selected_date):
             accent = colors["palette"][item["color_key"]]["accent"]
-            time_label = "全天" if item["all_day"] else f"{item['start_at']:%H:%M}"
+            time_label = self.t("all_day") if item["all_day"] else f"{item['start_at']:%H:%M}"
             if item["end_at"] and not item["all_day"]:
                 time_label += f" - {item['end_at']:%H:%M}"
             agenda_items.append(
@@ -2149,7 +2439,7 @@ class ZenFlowApp:
                     content=ft.Column(
                         controls=[
                             ft.Icon(ft.Icons.EVENT_AVAILABLE_ROUNDED, color=colors["subtle"]),
-                            ft.Text("这一天没有安排", size=12, color=colors["muted"]),
+                            ft.Text(self.t("empty_day"), size=12, color=colors["muted"]),
                         ],
                         horizontal_alignment="center",
                     ),
@@ -2165,19 +2455,23 @@ class ZenFlowApp:
                             ft.Column(
                                 controls=[
                                     ft.Text(
-                                        f"{self.calendar_selected_date.month} 月 {self.calendar_selected_date.day} 日",
+                                        (
+                                            self.calendar_selected_date.strftime("%B %d")
+                                            if self.language == "en"
+                                            else f"{self.calendar_selected_date.month} 月 {self.calendar_selected_date.day} 日"
+                                        ),
                                         size=17,
                                         weight="bold",
                                         color=colors["text"],
                                     ),
-                                    ft.Text("当天计划", size=10, color=colors["muted"]),
+                                    ft.Text(self.t("day_plan"), size=10, color=colors["muted"]),
                                 ],
                                 spacing=0,
                                 expand=True,
                             ),
                             ft.IconButton(
                                 icon=ft.Icons.ADD_ROUNDED,
-                                tooltip="新建日程",
+                                tooltip=self.t("new_event"),
                                 icon_color="white",
                                 bgcolor=colors["primary"],
                                 on_click=lambda _: self.open_event_editor(
@@ -2227,8 +2521,8 @@ class ZenFlowApp:
                                 size=36,
                                 color=self.colors["subtle"],
                             ),
-                            ft.Text("这个清单已被删除", color=self.colors["muted"]),
-                            ft.Button("关闭窗口", on_click=close_window),
+                            ft.Text(self.t("list_deleted"), color=self.colors["muted"]),
+                            ft.Button(self.t("close_window"), on_click=close_window),
                         ],
                         horizontal_alignment="center",
                     ),
@@ -2242,11 +2536,11 @@ class ZenFlowApp:
         self.page.add(
             ft.Row(
                 controls=[
-                    ft.Text("独立清单", color=self.colors["muted"]),
+                    ft.Text(self.t("standalone_list"), color=self.colors["muted"]),
                     ft.IconButton(
                         icon=ft.Icons.SETTINGS_ROUNDED,
                         icon_color=self.colors["muted"],
-                        tooltip="全局设置",
+                        tooltip=self.t("global_settings"),
                         visual_density="compact",
                         on_click=lambda _: self.open_settings_dialog(),
                     ),
@@ -2288,7 +2582,7 @@ class ZenFlowApp:
         todo_list = self.store.get_list(list_id)
         task = next(item for item in todo_list["tasks"] if item["id"] == task_id)
         text_input = ft.TextField(
-            label="任务内容",
+            label=self.t("task_content"),
             value=task["text"],
             autofocus=True,
             max_length=120,
@@ -2297,14 +2591,14 @@ class ZenFlowApp:
         selected_date = [parsed_due.date() if parsed_due else None]
         selected_time = [parsed_due.time().replace(tzinfo=None) if parsed_due else time(18, 0)]
         all_day_switch = ft.Switch(
-            label="全天",
+            label=self.t("all_day"),
             value=bool(task.get("all_day", False)),
         )
         date_button = ft.Button(
             content=(
                 selected_date[0].strftime("%Y-%m-%d")
                 if selected_date[0]
-                else "设置日期"
+                else self.t("set_date")
             ),
             icon=ft.Icons.CALENDAR_MONTH_ROUNDED,
         )
@@ -2315,7 +2609,7 @@ class ZenFlowApp:
         )
         clear_date_button = ft.IconButton(
             icon=ft.Icons.CLOSE_ROUNDED,
-            tooltip="清除日期",
+            tooltip=self.t("clear_date"),
             visible=selected_date[0] is not None,
         )
         reminder_value = (
@@ -2324,11 +2618,11 @@ class ZenFlowApp:
             else "none"
         )
         reminder_selector = ft.Dropdown(
-            label="提醒",
+            label=self.t("reminder"),
             value=reminder_value,
             options=[
                 ft.DropdownOption(key=key, text=label)
-                for key, (_, label) in REMINDER_OPTIONS.items()
+                for key, (_, label) in reminder_options(self.language).items()
             ],
             leading_icon=ft.Icons.NOTIFICATIONS_OUTLINED,
             dense=True,
@@ -2338,7 +2632,7 @@ class ZenFlowApp:
             date_button.content = (
                 selected_date[0].strftime("%Y-%m-%d")
                 if selected_date[0]
-                else "设置日期"
+                else self.t("set_date")
             )
             time_button.content = selected_time[0].strftime("%H:%M")
             time_button.disabled = selected_date[0] is None or all_day_switch.value
@@ -2358,9 +2652,9 @@ class ZenFlowApp:
                     value=selected_date[0] or date.today(),
                     first_date=date.today() - timedelta(days=3650),
                     last_date=date.today() + timedelta(days=3650),
-                    help_text="选择任务日期",
-                    cancel_text="取消",
-                    confirm_text="确定",
+                    help_text=self.t("select_task_date"),
+                    cancel_text=self.t("cancel"),
+                    confirm_text=self.t("confirm"),
                     on_change=selected,
                 )
             )
@@ -2373,9 +2667,9 @@ class ZenFlowApp:
             self.page.show_dialog(
                 ft.TimePicker(
                     value=selected_time[0],
-                    help_text="选择任务时间",
-                    cancel_text="取消",
-                    confirm_text="确定",
+                    help_text=self.t("select_task_time"),
+                    cancel_text=self.t("cancel"),
+                    confirm_text=self.t("confirm"),
                     on_change=selected,
                 )
             )
@@ -2394,7 +2688,7 @@ class ZenFlowApp:
         def submit(_):
             text = (text_input.value or "").strip()
             if not text:
-                text_input.error = "请输入任务内容"
+                text_input.error = self.t("task_required")
                 text_input.update()
                 return
             due_at = None
@@ -2402,8 +2696,8 @@ class ZenFlowApp:
                 due_at = datetime.combine(
                     selected_date[0], selected_time[0]
                 ).astimezone().isoformat(timespec="seconds")
-            reminder_minutes = REMINDER_OPTIONS.get(
-                reminder_selector.value or "none", (None, "不提醒")
+            reminder_minutes = reminder_options(self.language).get(
+                reminder_selector.value or "none", (None, self.t("reminder_none"))
             )[0]
             self.store.update_task_details(
                 list_id,
@@ -2420,11 +2714,11 @@ class ZenFlowApp:
         self.page.show_dialog(
             ft.AlertDialog(
                 modal=True,
-                title=ft.Text("编辑任务"),
+                title=ft.Text(self.t("edit_task")),
                 content=ft.Column(
                     controls=[
                         text_input,
-                        ft.Text("日期与时间", size=12, color=self.colors["muted"]),
+                        ft.Text(self.t("date_time"), size=12, color=self.colors["muted"]),
                         ft.Row(
                             controls=[
                                 date_button,
@@ -2437,7 +2731,7 @@ class ZenFlowApp:
                         ),
                         reminder_selector,
                         ft.Text(
-                            "提醒会在 ZenFlow 运行时于本机触发",
+                            self.t("reminder_runtime"),
                             size=10,
                             color=self.colors["subtle"],
                         ),
@@ -2447,9 +2741,9 @@ class ZenFlowApp:
                     width=390,
                 ),
                 actions=[
-                    ft.TextButton("取消", on_click=lambda _: self.page.pop_dialog()),
+                    ft.TextButton(self.t("cancel"), on_click=lambda _: self.page.pop_dialog()),
                     ft.Button(
-                        "保存",
+                        self.t("save"),
                         bgcolor=self.colors["primary"],
                         color="white",
                         on_click=submit,
@@ -2475,13 +2769,13 @@ class ZenFlowApp:
         end_time = [end.time().replace(tzinfo=None) if end else time(10, 0)]
 
         title_input = ft.TextField(
-            label="日程标题",
+            label=self.t("event_title"),
             value=event["title"] if event else "",
             autofocus=True,
             max_length=120,
         )
         notes_input = ft.TextField(
-            label="备注",
+            label=self.t("notes"),
             value=event.get("notes", "") if event else "",
             multiline=True,
             min_lines=2,
@@ -2489,9 +2783,9 @@ class ZenFlowApp:
             max_length=500,
         )
         list_selector = ft.Dropdown(
-            label="所属清单",
+            label=self.t("linked_list"),
             value=event.get("list_id") if event and event.get("list_id") else "none",
-            options=[ft.DropdownOption(key="none", text="无清单（独立日程）")]
+            options=[ft.DropdownOption(key="none", text=self.t("no_linked_list"))]
             + [
                 ft.DropdownOption(key=todo_list["id"], text=todo_list["title"])
                 for todo_list in self.store.data["lists"]
@@ -2500,7 +2794,7 @@ class ZenFlowApp:
             dense=True,
         )
         color_selector = ft.Dropdown(
-            label="日程颜色",
+            label=self.t("event_color"),
             value=event.get("color_key", "coral") if event else "coral",
             options=[
                 ft.DropdownOption(
@@ -2513,7 +2807,7 @@ class ZenFlowApp:
             dense=True,
         )
         reminder_selector = ft.Dropdown(
-            label="提醒",
+            label=self.t("reminder"),
             value=(
                 str(event.get("reminder_minutes"))
                 if event and event.get("reminder_minutes") is not None
@@ -2521,13 +2815,13 @@ class ZenFlowApp:
             ),
             options=[
                 ft.DropdownOption(key=key, text=label)
-                for key, (_, label) in REMINDER_OPTIONS.items()
+                for key, (_, label) in reminder_options(self.language).items()
             ],
             leading_icon=ft.Icons.NOTIFICATIONS_OUTLINED,
             dense=True,
         )
         all_day_switch = ft.Switch(
-            label="全天日程",
+            label=self.t("all_day_event"),
             value=bool(event.get("all_day", False)) if event else False,
         )
         form_error = ft.Text(size=10, color=self.colors["danger"], visible=False)
@@ -2567,9 +2861,9 @@ class ZenFlowApp:
                     value=selected_date[0],
                     first_date=date.today() - timedelta(days=3650),
                     last_date=date.today() + timedelta(days=3650),
-                    help_text="选择日程日期",
-                    cancel_text="取消",
-                    confirm_text="确定",
+                    help_text=self.t("select_event_date"),
+                    cancel_text=self.t("cancel"),
+                    confirm_text=self.t("confirm"),
                     on_change=selected,
                 )
             )
@@ -2584,8 +2878,8 @@ class ZenFlowApp:
                     ft.TimePicker(
                         value=target[0],
                         help_text=label,
-                        cancel_text="取消",
-                        confirm_text="确定",
+                        cancel_text=self.t("cancel"),
+                        confirm_text=self.t("confirm"),
                         on_change=selected,
                     )
                 )
@@ -2593,14 +2887,14 @@ class ZenFlowApp:
             return open_picker
 
         date_button.on_click = pick_date
-        start_button.on_click = pick_clock(start_time, "开始时间")
-        end_button.on_click = pick_clock(end_time, "结束时间")
+        start_button.on_click = pick_clock(start_time, self.t("start_time"))
+        end_button.on_click = pick_clock(end_time, self.t("end_time"))
         all_day_switch.on_change = lambda _: refresh_time_controls()
 
         def submit(_):
             title = (title_input.value or "").strip()
             if not title:
-                title_input.error = "请输入日程标题"
+                title_input.error = self.t("event_required")
                 title_input.update()
                 return
             if all_day_switch.value:
@@ -2610,12 +2904,12 @@ class ZenFlowApp:
                 start_at = datetime.combine(selected_date[0], start_time[0]).astimezone()
                 end_at = datetime.combine(selected_date[0], end_time[0]).astimezone()
                 if end_at <= start_at:
-                    form_error.value = "结束时间必须晚于开始时间"
+                    form_error.value = self.t("end_after_start")
                     form_error.visible = True
                     form_error.update()
                     return
-            reminder_minutes = REMINDER_OPTIONS.get(
-                reminder_selector.value or "none", (None, "不提醒")
+            reminder_minutes = reminder_options(self.language).get(
+                reminder_selector.value or "none", (None, self.t("reminder_none"))
             )[0]
             selected_list_id = (
                 None if list_selector.value in (None, "none") else list_selector.value
@@ -2646,7 +2940,7 @@ class ZenFlowApp:
         if event:
             actions.append(
                 ft.TextButton(
-                    "删除日程",
+                    self.t("delete_event"),
                     icon=ft.Icons.DELETE_OUTLINE_ROUNDED,
                     style=ft.ButtonStyle(color=self.colors["danger"]),
                     on_click=delete_event,
@@ -2654,9 +2948,9 @@ class ZenFlowApp:
             )
         actions.extend(
             [
-                ft.TextButton("取消", on_click=lambda _: self.page.pop_dialog()),
+                ft.TextButton(self.t("cancel"), on_click=lambda _: self.page.pop_dialog()),
                 ft.Button(
-                    "保存",
+                    self.t("save"),
                     bgcolor=self.colors["primary"],
                     color="white",
                     on_click=submit,
@@ -2666,7 +2960,7 @@ class ZenFlowApp:
         self.page.show_dialog(
             ft.AlertDialog(
                 modal=True,
-                title=ft.Text("编辑日程" if event else "新建日程"),
+                title=ft.Text(self.t("edit_event") if event else self.t("new_event")),
                 content=ft.Column(
                     controls=[
                         title_input,
@@ -2682,7 +2976,7 @@ class ZenFlowApp:
                         notes_input,
                         form_error,
                         ft.Text(
-                            "提醒会在 ZenFlow 运行时于本机触发",
+                            self.t("reminder_runtime"),
                             size=10,
                             color=self.colors["subtle"],
                         ),
@@ -2720,10 +3014,10 @@ class ZenFlowApp:
                     reminder = reminders[0]
                     message = (
                         f"{reminder['task_text']} · {reminder['list_title']}"
-                        f" · {format_due_time(reminder['due_at'])}"
+                        f" · {format_due_time(reminder['due_at'], language=self.language)}"
                     )
                 else:
-                    message = f"有 {len(reminders)} 项任务到达提醒时间"
+                    message = self.t("reminder_many", count=len(reminders))
                 self.page.window.badge_label = str(len(reminders))
                 self.page.window.update()
                 await self.page.window.to_front()
@@ -2761,7 +3055,9 @@ class ZenFlowApp:
     def _color_swatch(self, color_key, selected, on_click, theme_name=None):
         colors = theme_tokens(theme_name or self.settings["theme"])
         accent = colors["palette"][color_key]["accent"]
-        meaning = self.settings["color_meanings"].get(color_key, "") or "未分类"
+        meaning = self.settings["color_meanings"].get(color_key, "") or self.t(
+            "uncategorized"
+        )
         return ft.Container(
             width=40,
             height=40,
@@ -2783,7 +3079,7 @@ class ZenFlowApp:
             else COLOR_KEYS[len(self.store.data["lists"]) % len(COLOR_KEYS)]
         ]
         title_input = ft.TextField(
-            label="清单名称",
+            label=self.t("list_name"),
             value=editing["title"] if editing else "",
             autofocus=True,
             max_length=30,
@@ -2793,7 +3089,9 @@ class ZenFlowApp:
 
         def refresh_swatches():
             meaning = self.settings["color_meanings"].get(selected_key[0], "")
-            meaning_text.value = f"颜色含义：{meaning or '未分类'}"
+            meaning_text.value = self.t(
+                "color_meaning", meaning=meaning or self.t("uncategorized")
+            )
             swatch_row.controls = [
                 self._color_swatch(
                     key,
@@ -2812,7 +3110,7 @@ class ZenFlowApp:
         def submit(_):
             title = (title_input.value or "").strip()
             if not title:
-                title_input.error = "请输入清单名称"
+                title_input.error = self.t("list_name_required")
                 title_input.update()
                 return
             if editing:
@@ -2829,11 +3127,11 @@ class ZenFlowApp:
         title_input.on_submit = submit
         dialog = ft.AlertDialog(
             modal=True,
-            title=ft.Text("编辑清单" if editing else "创建新清单"),
+            title=ft.Text(self.t("edit_list") if editing else self.t("create_list")),
             content=ft.Column(
                 controls=[
                     title_input,
-                    ft.Text("清单颜色", color=self.colors["text"], weight="w500"),
+                    ft.Text(self.t("list_color"), color=self.colors["text"], weight="w500"),
                     swatch_row,
                     meaning_text,
                 ],
@@ -2841,9 +3139,9 @@ class ZenFlowApp:
                 spacing=12,
             ),
             actions=[
-                ft.TextButton("取消", on_click=lambda _: self.page.pop_dialog()),
+                ft.TextButton(self.t("cancel"), on_click=lambda _: self.page.pop_dialog()),
                 ft.Button(
-                    "保存",
+                    self.t("save"),
                     bgcolor=self.colors["primary"],
                     color="white",
                     on_click=submit,
@@ -2855,20 +3153,32 @@ class ZenFlowApp:
 
     def open_settings_dialog(self):
         current_theme = self.settings["theme"]
+        current_language = self.language
         theme_selector = ft.SegmentedButton(
             segments=[
                 ft.Segment(
-                    value="light", icon=ft.Icons.LIGHT_MODE_ROUNDED, label="明亮"
+                    value="light",
+                    icon=ft.Icons.LIGHT_MODE_ROUNDED,
+                    label=self.t("light"),
                 ),
                 ft.Segment(
-                    value="dark", icon=ft.Icons.DARK_MODE_ROUNDED, label="黑暗"
+                    value="dark",
+                    icon=ft.Icons.DARK_MODE_ROUNDED,
+                    label=self.t("dark"),
                 ),
             ],
             selected=[current_theme],
         )
+        language_selector = ft.SegmentedButton(
+            segments=[
+                ft.Segment(value="zh", label=self.t("chinese")),
+                ft.Segment(value="en", label=self.t("english")),
+            ],
+            selected=[current_language],
+        )
         meaning_inputs = {
             key: ft.TextField(
-                label="颜色含义",
+                label=self.t("color_meaning_label"),
                 value=self.settings["color_meanings"].get(key, ""),
                 max_length=16,
                 dense=True,
@@ -2890,17 +3200,24 @@ class ZenFlowApp:
 
         def save_settings(_):
             selected_theme = theme_selector.selected[0] if theme_selector.selected else "dark"
+            selected_language = (
+                language_selector.selected[0]
+                if language_selector.selected
+                else current_language
+            )
             meanings = {
                 key: (meaning_inputs[key].value or "").strip() for key in COLOR_KEYS
             }
-            self.store.update_settings(selected_theme, meanings)
+            self.store.update_settings(selected_theme, meanings, selected_language)
             self.page.pop_dialog()
             self.rebuild()
 
         def create_backup(_):
             backup_path = self.store.create_backup()
             self.page.show_dialog(
-                ft.SnackBar(ft.Text(f"已备份到 {backup_path.parent}"))
+                ft.SnackBar(
+                    ft.Text(self.t("backup_created", path=backup_path.parent))
+                )
             )
 
         def open_data_folder(_):
@@ -2910,25 +3227,28 @@ class ZenFlowApp:
 
         dialog = ft.AlertDialog(
             modal=True,
-            title=ft.Text("设置"),
+            title=ft.Text(self.t("settings")),
             content=ft.Column(
                 controls=[
-                    ft.Text("外观模式", weight="w500"),
+                    ft.Text(self.t("language"), weight="w500"),
+                    language_selector,
+                    ft.Divider(height=12, color=self.colors["border"]),
+                    ft.Text(self.t("appearance"), weight="w500"),
                     theme_selector,
                     ft.Divider(height=12, color=self.colors["border"]),
-                    ft.Text("颜色代表", weight="w500"),
+                    ft.Text(self.t("color_labels"), weight="w500"),
                     *meaning_rows,
                     ft.Divider(height=12, color=self.colors["border"]),
-                    ft.Text("本地数据", weight="w500"),
+                    ft.Text(self.t("local_data"), weight="w500"),
                     ft.Row(
                         controls=[
                             ft.Button(
-                                "立即备份",
+                                self.t("backup_now"),
                                 icon=ft.Icons.BACKUP_ROUNDED,
                                 on_click=create_backup,
                             ),
                             ft.Button(
-                                "打开数据目录",
+                                self.t("open_data_folder"),
                                 icon=ft.Icons.FOLDER_OPEN_ROUNDED,
                                 on_click=open_data_folder,
                             ),
@@ -2937,13 +3257,13 @@ class ZenFlowApp:
                     ),
                 ],
                 spacing=12,
-                height=470,
+                height=520,
                 scroll="auto",
             ),
             actions=[
-                ft.TextButton("取消", on_click=lambda _: self.page.pop_dialog()),
+                ft.TextButton(self.t("cancel"), on_click=lambda _: self.page.pop_dialog()),
                 ft.Button(
-                    "应用",
+                    self.t("apply"),
                     bgcolor=self.colors["primary"],
                     color="white",
                     on_click=save_settings,
@@ -2963,12 +3283,14 @@ class ZenFlowApp:
 
         dialog = ft.AlertDialog(
             modal=True,
-            title=ft.Text("删除清单？"),
-            content=ft.Text(f"“{todo_list['title']}”及其中的任务都会被删除。"),
+            title=ft.Text(self.t("delete_list_question")),
+            content=ft.Text(
+                self.t("delete_list_message", title=todo_list["title"])
+            ),
             actions=[
-                ft.TextButton("取消", on_click=lambda _: self.page.pop_dialog()),
+                ft.TextButton(self.t("cancel"), on_click=lambda _: self.page.pop_dialog()),
                 ft.Button(
-                    "删除",
+                    self.t("delete"),
                     bgcolor=self.colors["danger"],
                     color="white",
                     on_click=delete_list,

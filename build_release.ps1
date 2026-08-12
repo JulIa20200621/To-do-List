@@ -39,8 +39,8 @@ try {
         --name "ZenFlow" `
         --product-name "ZenFlow" `
         --file-description "ZenFlow local task dashboard" `
-        --product-version "3.3.0" `
-        --file-version "3.3.0.0" `
+        --product-version "3.4.0" `
+        --file-version "3.4.0.0" `
         --company-name "ZenFlow" `
         --add-data "$(Join-Path $projectDir 'todo_data.json'):." `
         --distpath $releaseDir `

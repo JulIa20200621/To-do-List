@@ -1,8 +1,15 @@
 ZenFlow Desktop
-Version 3.3.0
+Version 3.4.0
 
-Windows 本地优先发布版。新增跨清单月历、拖拽排期、每日规划与独立日程。
-修复月历日期单元格未按七列等宽排列的问题。
-新增按日期分组、按完成时间排序的“已完成计划”视图。
-数据默认保存在当前 Windows 用户的 %LOCALAPPDATA%\ZenFlow 目录中，
-不依赖 Flutter SDK、数据库或云端服务。
+中文：
+- 新增中文和英文界面切换，语言选择会保存到本地数据并在重启后继续生效。
+- 翻译任务看板、日历、已完成记录、清单/任务/日程编辑器、提醒和设置页。
+- 重写中英文配对 README，补充运行、数据、备份、测试、打包和故障排查说明。
+
+English:
+- Added Chinese and English interface switching with persisted language settings.
+- Localized the dashboard, calendar, completion history, list/task/event editors, reminders, and settings.
+- Rewrote the paired Chinese-English README with usage, data, backup, testing, packaging, and troubleshooting details.
+
+ZenFlow remains a local-first Windows desktop application. Data is stored under
+%LOCALAPPDATA%\ZenFlow by default and does not require a database or cloud service.

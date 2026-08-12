@@ -2,6 +2,7 @@
   "version": 2,
   "settings": {
     "theme": "light",
+    "language": "zh",
     "color_meanings": {
       "mint": "生活",
       "coral": "重要",

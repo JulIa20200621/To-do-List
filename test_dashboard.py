@@ -95,14 +95,48 @@ class TaskStoreTests(unittest.TestCase):
         list_id = store.data["lists"][0]["id"]
         meanings = {key: f"分类-{key}" for key in THEMES["light"]["palette"]}
 
-        store.update_settings("light", meanings)
+        store.update_settings("light", meanings, "en")
         store.update_list(list_id, "新名称", "coral")
 
         reloaded = TaskStore(self.data_file)
         self.assertEqual(reloaded.data["settings"]["theme"], "light")
+        self.assertEqual(reloaded.data["settings"]["language"], "en")
         self.assertEqual(reloaded.data["settings"]["color_meanings"], meanings)
         self.assertEqual(reloaded.get_list(list_id)["title"], "新名称")
         self.assertEqual(reloaded.get_list(list_id)["color_key"], "coral")
+
+    def test_legacy_settings_default_to_chinese(self):
+        self.data_file.write_text(
+            json.dumps(
+                {
+                    "settings": {"theme": "light", "color_meanings": {}},
+                    "lists": [{"title": "旧清单", "tasks": []}],
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+
+        store = TaskStore(self.data_file)
+
+        self.assertEqual(store.data["settings"]["language"], "zh")
+
+    def test_english_card_text_can_be_constructed(self):
+        store = TaskStore(self.data_file)
+        settings = dict(store.data["settings"])
+        settings["language"] = "en"
+
+        card = TodoListCard(
+            store.data["lists"][0],
+            settings,
+            store.add_task,
+            store.set_task_completed,
+            store.update_task_text,
+            store.reorder_task,
+            store.delete_task,
+        )
+
+        self.assertEqual(card.input_field.hint_text, "Add a task and press Enter")
 
     def test_stale_window_does_not_overwrite_newer_data(self):
         first_window = TaskStore(self.data_file)
