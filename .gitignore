@@ -1,0 +1,58 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments and local environment variables
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# PyInstaller and Python packaging output
+build/
+dist/
+*.spec
+*.egg-info/
+
+# Generated Windows release files
+# Publish ZenFlow.exe through GitHub Releases instead of committing it to Git.
+release/
+
+# Downloaded Flet/Flutter Windows runtime
+# vendor/README.txt remains tracked and documents how to obtain the archive.
+vendor/*.zip
+
+# ZenFlow local runtime files, backups, and diagnostics
+*.log
+*.lock
+*.tmp
+*.bak
+backups/
+todo_data.json.*.tmp
+
+# Temporary smoke-test and client extraction directories
+.flet/
+.flet-*/
+.build-home/
+.*-smoke*/
+.calendar-*/
+.client-download-*/
+.upgrade-smoke-*/
+
+# Editors and operating-system metadata
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

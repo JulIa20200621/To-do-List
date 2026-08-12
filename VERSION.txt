@@ -1,0 +1,8 @@
+ZenFlow Desktop
+Version 3.3.0
+
+Windows 本地优先发布版。新增跨清单月历、拖拽排期、每日规划与独立日程。
+修复月历日期单元格未按七列等宽排列的问题。
+新增按日期分组、按完成时间排序的“已完成计划”视图。
+数据默认保存在当前 Windows 用户的 %LOCALAPPDATA%\ZenFlow 目录中，
+不依赖 Flutter SDK、数据库或云端服务。

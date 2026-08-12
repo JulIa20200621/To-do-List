@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "settings": {
+    "theme": "light",
+    "color_meanings": {
+      "mint": "生活",
+      "coral": "重要",
+      "sky": "工作",
+      "lavender": "灵感",
+      "yellow": "计划"
+    }
+  },
+  "lists": [
+    {
+      "id": "e6b9ec91b76c470694cd6b2ac94dc810",
+      "title": "我的待办",
+      "color_key": "mint",
+      "tasks": [
+        {
+          "id": "f5380be089aa4ba38541412b9634b7e8",
+          "text": "这个",
+          "completed": false,
+          "completed_at": null
+        }
+      ]
+    },
+    {
+      "id": "a0348d6f4faf409f817a9e206ae5a628",
+      "title": "清单",
+      "color_key": "yellow",
+      "tasks": [
+        {
+          "id": "ca8b77b9271a40428b392f9556fc65a0",
+          "text": "可以可以",
+          "completed": true,
+          "completed_at": null
+        }
+      ]
+    },
+    {
+      "id": "5f30778fc8424050b1f2dc79e08c7f89",
+      "title": "这个",
+      "color_key": "lavender",
+      "tasks": []
+    },
+    {
+      "id": "bd694c692de140d5830ded65ee5e562c",
+      "title": "测试",
+      "color_key": "yellow",
+      "tasks": [
+        {
+          "id": "3d727d6435674869bcec89b0225738ad",
+          "text": "你好你好",
+          "completed": true,
+          "completed_at": "2026-07-21T00:00:13+08:00"
+        }
+      ]
+    }
+  ]
+}
