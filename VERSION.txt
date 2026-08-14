@@ -1,15 +1,34 @@
 ZenFlow Desktop
-Version 3.4.0
+Version 1.3.3
 
 中文：
-- 新增中文和英文界面切换，语言选择会保存到本地数据并在重启后继续生效。
-- 翻译任务看板、日历、已完成记录、清单/任务/日程编辑器、提醒和设置页。
-- 重写中英文配对 README，补充运行、数据、备份、测试、打包和故障排查说明。
+- 页面标题改为当前页面名称，原副标题位置实时显示日期、星期与当前时间。
+- 新增“每日必做”系统，可集中编辑每天固定出现的行程和待办。
+- 固定行程支持时间、持续分钟和独立行程颜色；每日待办支持独立待办颜色。
+- 每日项目自动进入今日安排、周行程表和月历；每日待办的完成状态按日期分别记录。
+- 每日必做已从独立导航移入首页今日安排，并在清单页作为不可删除的置顶固定清单显示。
+- 每日必做使用独占系统颜色，普通清单无法选择该颜色。
+- 修复首页操作按钮布局冲突造成的灰色错误占位。
+- 所有待办清单卡片的可视宽度缩小 25 像素。
+- 今日、清单、已完成共用一组窗口尺寸；行程、日历共用另一组，两组互不影响。
+- 明亮主题背景更新为米白色 #EBE8D9，其他卡片和分类颜色保持原样。
 
 English:
-- Added Chinese and English interface switching with persisted language settings.
-- Localized the dashboard, calendar, completion history, list/task/event editors, reminders, and settings.
-- Rewrote the paired Chinese-English README with usage, data, backup, testing, packaging, and troubleshooting details.
+- Page headers now use the current page name, with the local date, weekday, and live time shown underneath.
+- Added Daily Routines for managing events and to-dos that recur every day.
+- Recurring events support a time, duration, and event colors; daily to-dos use the separate to-do colors.
+- Daily items automatically appear in Today, the weekly timetable, and the month calendar. Daily to-do completion is recorded separately for each date.
+- Daily Routines are now managed from Today's schedule and shown as an undeletable pinned list at the top of Lists.
+- Daily Routines use an exclusive system color that normal lists cannot select.
+- Fixed the gray error placeholder caused by the Today action-button layout conflict.
+- Reduced the visual width of every to-do list card by 25 pixels.
+- Today, Lists, and Completed share one window-size group; Events and Calendar share another independent group.
+- Updated the light-theme background to off-white #EBE8D9 while preserving the existing card and category colors.
 
-ZenFlow remains a local-first Windows desktop application. Data is stored under
-%LOCALAPPDATA%\ZenFlow by default and does not require a database or cloud service.
+Windows builds:
+- v1.2.0: release\v1.2.0\ZenFlow-v1.2.0-windows-x64.exe
+- v1.2.1: release\v1.2.1\ZenFlow-v1.2.1-windows-x64.exe
+- v1.3.0: release\v1.3.0\ZenFlow-v1.3.0-windows-x64.exe
+- v1.3.1: release\v1.3.1\ZenFlow-v1.3.1-windows-x64.exe
+- v1.3.2: release\v1.3.2\ZenFlow-v1.3.2-windows-x64.exe
+- v1.3.3: release\v1.3.3\ZenFlow-v1.3.3-windows-x64.exe

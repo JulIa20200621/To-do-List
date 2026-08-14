@@ -18,15 +18,34 @@ import flet as ft
 
 APP_NAME = "ZenFlow"
 LANGUAGES = ("zh", "en")
+EVENTS_DAY_START_HOUR = 8
+EVENTS_DAY_END_HOUR = 19
+EVENTS_HOUR_HEIGHT = 42
+EVENTS_TIMELINE_HEIGHT = (
+    EVENTS_DAY_END_HOUR - EVENTS_DAY_START_HOUR
+) * EVENTS_HOUR_HEIGHT
+EVENTS_TIMELINE_WIDTH = 286
+EVENTS_TIME_LABEL_WIDTH = 44
+STANDARD_WINDOW_SIZE = (860, 620)
+PLANNER_WINDOW_SIZE = (1180, 760)
 TRANSLATIONS = {
     "zh": {
         "app_title": "ZenFlow 任务看板",
         "dashboard_title": "我的任务看板",
+        "home_subtitle": "Today / 今日安排",
+        "events_subtitle": "Events / 行程系统",
+        "routines_subtitle": "Daily / 每日必做",
         "lists_subtitle": "Dashboard / 专注当下",
         "calendar_subtitle": "Calendar / 本地日程",
         "completed_subtitle": "Completed / 每日回顾",
+        "home_view": "今日",
+        "events_view": "行程",
+        "routines_view": "每日必做",
         "lists_view": "清单视图",
         "calendar_view": "本地日历",
+        "calendar_filter_all": "全部",
+        "calendar_filter_events": "行程",
+        "calendar_filter_tasks": "待办",
         "completed_view": "已完成计划",
         "settings": "设置",
         "new_list": "新建清单",
@@ -43,7 +62,7 @@ TRANSLATIONS = {
         "no_tasks": "还没有任务",
         "add_task_hint": "添加新任务，按 Enter 保存",
         "add_task": "添加任务",
-        "independent_event": "独立日程",
+        "independent_event": "独立行程",
         "completed": "完成",
         "missing_time": "未记录时间",
         "completed_count": "完成 {count} 项",
@@ -63,7 +82,33 @@ TRANSLATIONS = {
         "all_day": "全天",
         "empty_day": "这一天没有安排",
         "day_plan": "当天计划",
-        "new_event": "新建日程",
+        "new_event": "新建行程",
+        "today_schedule": "今日安排",
+        "today_summary": "{events} 个行程 · {tasks} 个待办",
+        "no_today_schedule": "今天还没有已安排的行程或待办",
+        "event_system": "行程安排",
+        "event_count": "共 {count} 个行程",
+        "no_events": "还没有行程",
+        "previous_week": "上一周",
+        "next_week": "下一周",
+        "this_week": "本周",
+        "outside_hours": "其他时间",
+        "event_color_labels": "行程颜色代表",
+        "todo_color_labels": "待办颜色代表",
+        "routine_system": "每日必做",
+        "routine_intro": "管理每天固定出现的行程和待办",
+        "new_routine": "新建固定项目",
+        "no_routines": "还没有固定项目",
+        "routine_event": "固定行程",
+        "routine_task": "每日待办",
+        "routine_type": "项目类型",
+        "routine_title": "项目名称",
+        "routine_time": "每天时间",
+        "routine_duration": "持续分钟",
+        "routine_duration_error": "持续时间必须大于 0 分钟",
+        "routine_title_required": "请输入项目名称",
+        "edit_routine": "编辑固定项目",
+        "delete_routine": "删除固定项目",
         "list_deleted": "这个清单已被删除",
         "close_window": "关闭窗口",
         "standalone_list": "独立清单",
@@ -80,19 +125,19 @@ TRANSLATIONS = {
         "date_time": "日期与时间",
         "reminder_runtime": "提醒会在 ZenFlow 运行时于本机触发",
         "save": "保存",
-        "event_title": "日程标题",
+        "event_title": "行程标题",
         "notes": "备注",
         "linked_list": "所属清单",
-        "no_linked_list": "无清单（独立日程）",
-        "event_color": "日程颜色",
-        "all_day_event": "全天日程",
-        "select_event_date": "选择日程日期",
+        "no_linked_list": "无清单（独立行程）",
+        "event_color": "行程颜色",
+        "all_day_event": "全天行程",
+        "select_event_date": "选择行程日期",
         "start_time": "开始时间",
         "end_time": "结束时间",
-        "event_required": "请输入日程标题",
+        "event_required": "请输入行程标题",
         "end_after_start": "结束时间必须晚于开始时间",
-        "delete_event": "删除日程",
-        "edit_event": "编辑日程",
+        "delete_event": "删除行程",
+        "edit_event": "编辑行程",
         "reminder_many": "有 {count} 项任务到达提醒时间",
         "list_name": "清单名称",
         "color_meaning": "颜色含义：{meaning}",
@@ -125,11 +170,20 @@ TRANSLATIONS = {
     "en": {
         "app_title": "ZenFlow Task Dashboard",
         "dashboard_title": "My Task Dashboard",
+        "home_subtitle": "Today / Schedule",
+        "events_subtitle": "Events / Schedule System",
+        "routines_subtitle": "Daily / Routines",
         "lists_subtitle": "Dashboard / Happy Focus",
         "calendar_subtitle": "Calendar / Local Schedule",
         "completed_subtitle": "Completed / Daily Review",
+        "home_view": "Today",
+        "events_view": "Events",
+        "routines_view": "Daily routines",
         "lists_view": "Lists",
         "calendar_view": "Calendar",
+        "calendar_filter_all": "All",
+        "calendar_filter_events": "Events",
+        "calendar_filter_tasks": "To-dos",
         "completed_view": "Completed plans",
         "settings": "Settings",
         "new_list": "New list",
@@ -167,6 +221,32 @@ TRANSLATIONS = {
         "empty_day": "Nothing scheduled for this day",
         "day_plan": "Day plan",
         "new_event": "New event",
+        "today_schedule": "Today's schedule",
+        "today_summary": "{events} events · {tasks} to-dos",
+        "no_today_schedule": "No scheduled events or to-dos today",
+        "event_system": "Events",
+        "event_count": "{count} events",
+        "no_events": "No events yet",
+        "previous_week": "Previous week",
+        "next_week": "Next week",
+        "this_week": "This week",
+        "outside_hours": "Other times",
+        "event_color_labels": "Event color labels",
+        "todo_color_labels": "To-do color labels",
+        "routine_system": "Daily routines",
+        "routine_intro": "Manage events and to-dos that repeat every day",
+        "new_routine": "New routine",
+        "no_routines": "No routines yet",
+        "routine_event": "Recurring event",
+        "routine_task": "Daily to-do",
+        "routine_type": "Routine type",
+        "routine_title": "Name",
+        "routine_time": "Daily time",
+        "routine_duration": "Duration (minutes)",
+        "routine_duration_error": "Duration must be greater than 0 minutes",
+        "routine_title_required": "Enter a name",
+        "edit_routine": "Edit routine",
+        "delete_routine": "Delete routine",
         "list_deleted": "This list has been deleted",
         "close_window": "Close window",
         "standalone_list": "Standalone list",
@@ -257,12 +337,20 @@ def app_data_dir():
 DATA_DIR = app_data_dir()
 DATA_FILE = DATA_DIR / "todo_data.json"
 COLOR_KEYS = ("mint", "coral", "sky", "lavender", "yellow")
+ROUTINE_COLOR_KEY = "routine"
 DEFAULT_COLOR_MEANINGS = {
     "mint": "生活",
     "coral": "重要",
     "sky": "工作",
     "lavender": "灵感",
     "yellow": "计划",
+}
+DEFAULT_EVENT_COLOR_MEANINGS = {
+    "mint": "个人",
+    "coral": "重要",
+    "sky": "工作",
+    "lavender": "社交",
+    "yellow": "出行",
 }
 LEGACY_COLOR_KEYS = {
     "cyan400": "mint",
@@ -274,8 +362,8 @@ LEGACY_COLOR_KEYS = {
 }
 THEMES = {
     "light": {
-        "background_start": "#F8FAFC",
-        "background_end": "#EEF3F5",
+        "background_start": "#EBE8D9",
+        "background_end": "#EBE8D9",
         "surface": "#F8FFFFFF",
         "text": "#25282E",
         "muted": "#727780",
@@ -286,6 +374,7 @@ THEMES = {
         "danger": "#C7656B",
         "primary": "#D77C86",
         "palette": {
+            "routine": {"accent": "#2F8F83", "card": "#DDF1ED"},
             "mint": {"accent": "#70AD9B", "card": "#E7F3EF"},
             "coral": {"accent": "#D77C7F", "card": "#F8E9E9"},
             "sky": {"accent": "#709BC4", "card": "#E7EFF7"},
@@ -306,6 +395,7 @@ THEMES = {
         "danger": "#A9565C",
         "primary": "#9D5861",
         "palette": {
+            "routine": {"accent": "#55B7A7", "card": "#16332F"},
             "mint": {"accent": "#4F8B7B", "card": "#182822"},
             "coral": {"accent": "#A65E61", "card": "#291B1C"},
             "sky": {"accent": "#557C9F", "card": "#18232D"},
@@ -322,11 +412,12 @@ def _new_id():
 
 def _default_data():
     return {
-        "version": 4,
+        "version": 5,
         "settings": {
             "theme": "dark",
             "language": "zh",
             "color_meanings": deepcopy(DEFAULT_COLOR_MEANINGS),
+            "event_color_meanings": deepcopy(DEFAULT_EVENT_COLOR_MEANINGS),
         },
         "lists": [
             {
@@ -343,6 +434,7 @@ def _default_data():
             },
         ],
         "events": [],
+        "routines": [],
     }
 
 
@@ -492,6 +584,15 @@ class TaskStore:
             key: str(raw_meanings.get(key, DEFAULT_COLOR_MEANINGS[key])).strip()
             for key in COLOR_KEYS
         }
+        raw_event_meanings = raw_settings.get("event_color_meanings", {})
+        if not isinstance(raw_event_meanings, dict):
+            raw_event_meanings = {}
+        event_meanings = {
+            key: str(
+                raw_event_meanings.get(key, DEFAULT_EVENT_COLOR_MEANINGS[key])
+            ).strip()
+            for key in COLOR_KEYS
+        }
 
         normalized_lists = []
         for list_index, todo_list in enumerate(payload["lists"]):
@@ -582,7 +683,6 @@ class TaskStore:
                     reminder_minutes = None
                 if reminder_minutes not in (0, 10, 60, 1440):
                     reminder_minutes = None
-                completed = bool(event.get("completed", False))
                 normalized_events.append(
                     {
                         "id": str(event.get("id") or _new_id()),
@@ -605,24 +705,60 @@ class TaskStore:
                             if _parse_datetime(event.get("reminded_at"))
                             else None
                         ),
-                        "completed": completed,
-                        "completed_at": (
-                            str(event.get("completed_at"))
-                            if completed and _parse_datetime(event.get("completed_at"))
-                            else None
+                    }
+                )
+
+        normalized_routines = []
+        raw_routines = payload.get("routines", [])
+        if isinstance(raw_routines, list):
+            for routine in raw_routines:
+                if not isinstance(routine, dict):
+                    continue
+                title = str(routine.get("title", "")).strip()
+                kind = str(routine.get("kind", "task"))
+                if not title or kind not in ("event", "task"):
+                    continue
+                try:
+                    hour = int(routine.get("hour", 9))
+                    minute = int(routine.get("minute", 0))
+                    duration_minutes = int(routine.get("duration_minutes", 60))
+                except (TypeError, ValueError):
+                    continue
+                if not 0 <= hour <= 23 or not 0 <= minute <= 59:
+                    continue
+                completed_dates = routine.get("completed_dates", [])
+                if not isinstance(completed_dates, list):
+                    completed_dates = []
+                normalized_routines.append(
+                    {
+                        "id": str(routine.get("id") or _new_id()),
+                        "kind": kind,
+                        "title": title,
+                        "hour": hour,
+                        "minute": minute,
+                        "duration_minutes": max(1, duration_minutes),
+                        "color_key": ROUTINE_COLOR_KEY,
+                        "completed_dates": sorted(
+                            {
+                                str(value)
+                                for value in completed_dates
+                                if isinstance(value, str)
+                            }
                         ),
                     }
                 )
 
         return {
-            "version": 4,
+            "version": 5,
             "settings": {
                 "theme": theme,
                 "language": language,
                 "color_meanings": meanings,
+                "event_color_meanings": event_meanings,
             },
             "lists": normalized_lists,
             "events": normalized_events,
+            "routines": normalized_routines,
         }
 
     @contextmanager
@@ -704,7 +840,7 @@ class TaskStore:
             todo_list = {
                 "id": _new_id(),
                 "title": title.strip(),
-                "color_key": color_key,
+                "color_key": color_key if color_key in COLOR_KEYS else COLOR_KEYS[0],
                 "tasks": [],
             }
             data["lists"].append(todo_list)
@@ -716,7 +852,7 @@ class TaskStore:
         def mutation(data):
             todo_list = self._get_list(data, list_id)
             todo_list["title"] = title.strip()
-            todo_list["color_key"] = color_key
+            todo_list["color_key"] = color_key if color_key in COLOR_KEYS else COLOR_KEYS[0]
 
         self._transaction(mutation)
 
@@ -848,8 +984,6 @@ class TaskStore:
                     else None
                 ),
                 "reminded_at": None,
-                "completed": False,
-                "completed_at": None,
             }
             data.setdefault("events", []).append(event)
             return event
@@ -909,20 +1043,89 @@ class TaskStore:
 
         self._transaction(mutation)
 
-    def set_event_completed(self, event_id, completed):
-        def mutation(data):
-            event = next(item for item in data["events"] if item["id"] == event_id)
-            event["completed"] = bool(completed)
-            event["completed_at"] = _completion_timestamp() if completed else None
-
-        self._transaction(mutation)
-
     def delete_event(self, event_id):
         self._transaction(
             lambda data: data.update(
                 events=[event for event in data["events"] if event["id"] != event_id]
             )
         )
+
+    def add_routine(
+        self,
+        kind,
+        title,
+        hour,
+        minute,
+        duration_minutes=60,
+        color_key="sky",
+    ):
+        def mutation(data):
+            routine = {
+                "id": _new_id(),
+                "kind": kind if kind in ("event", "task") else "task",
+                "title": title.strip(),
+                "hour": max(0, min(23, int(hour))),
+                "minute": max(0, min(59, int(minute))),
+                "duration_minutes": max(1, int(duration_minutes)),
+                "color_key": ROUTINE_COLOR_KEY,
+                "completed_dates": [],
+            }
+            data.setdefault("routines", []).append(routine)
+            return routine
+
+        return self._transaction(mutation)
+
+    def update_routine(
+        self,
+        routine_id,
+        kind,
+        title,
+        hour,
+        minute,
+        duration_minutes=60,
+        color_key="sky",
+    ):
+        def mutation(data):
+            routine = next(
+                item for item in data.get("routines", []) if item["id"] == routine_id
+            )
+            routine.update(
+                kind=kind if kind in ("event", "task") else "task",
+                title=title.strip(),
+                hour=max(0, min(23, int(hour))),
+                minute=max(0, min(59, int(minute))),
+                duration_minutes=max(1, int(duration_minutes)),
+                color_key=ROUTINE_COLOR_KEY,
+            )
+
+        self._transaction(mutation)
+
+    def delete_routine(self, routine_id):
+        self._transaction(
+            lambda data: data.update(
+                routines=[
+                    routine
+                    for routine in data.get("routines", [])
+                    if routine["id"] != routine_id
+                ]
+            )
+        )
+
+    def set_routine_completed(self, routine_id, target_date, completed):
+        date_key = target_date.isoformat()
+
+        def mutation(data):
+            routine = next(
+                item for item in data.get("routines", []) if item["id"] == routine_id
+            )
+            completed_dates = set(routine.get("completed_dates", []))
+            if completed:
+                completed_dates.add(date_key)
+            else:
+                completed_dates.discard(date_key)
+            routine["completed_dates"] = sorted(completed_dates)
+
+        self._transaction(mutation)
 
     def reorder_task(self, list_id, old_index, new_index):
         def mutation(data):
@@ -971,7 +1174,6 @@ class TaskStore:
                 if (
                     start_at is None
                     or minutes is None
-                    or event["completed"]
                     or event.get("reminded_at")
                 ):
                     continue
@@ -987,15 +1189,14 @@ class TaskStore:
                     )
                     claimed.append(
                         {
-                            "list_title": (
-                                linked_list["title"]
-                                if linked_list
-                                else tr(
-                                    self.data.get("settings", {}).get(
-                                        "language", "zh"
-                                    ),
-                                    "independent_event",
-                                )
+                            "list_title": self.data.get("settings", {})
+                            .get("event_color_meanings", {})
+                            .get(event["color_key"], "")
+                            or tr(
+                                self.data.get("settings", {}).get(
+                                    "language", "zh"
+                                ),
+                                "independent_event",
                             ),
                             "task_text": event["title"],
                             "due_at": event["start_at"],
@@ -1014,8 +1215,13 @@ class TaskStore:
 
         self._transaction(mutation)
 
-    def update_settings(self, theme, meanings, language=None):
+    def update_settings(
+        self, theme, meanings, language=None, event_meanings=None
+    ):
         def mutation(data):
+            current_event_meanings = data.get("settings", {}).get(
+                "event_color_meanings", DEFAULT_EVENT_COLOR_MEANINGS
+            )
             data["settings"] = {
                 "theme": theme if theme in THEMES else "dark",
                 "language": (
@@ -1025,6 +1231,12 @@ class TaskStore:
                 ),
                 "color_meanings": {
                     key: str(meanings.get(key, "")).strip() for key in COLOR_KEYS
+                },
+                "event_color_meanings": {
+                    key: str(
+                        (event_meanings or current_event_meanings).get(key, "")
+                    ).strip()
+                    for key in COLOR_KEYS
                 },
             }
 
@@ -1373,23 +1585,31 @@ class TodoListCard(ft.Container):
 
 
 class ZenFlowApp:
-    def __init__(self, page, store=None, list_id=None, initial_view="lists"):
+    def __init__(self, page, store=None, list_id=None, initial_view="home"):
         self.page = page
         self.store = store or TaskStore()
         self.list_id = list_id
         self.child_processes = {}
         self.dashboard_view = (
             initial_view
-            if initial_view in ("lists", "calendar", "completed")
-            else "lists"
+            if initial_view
+            in ("home", "lists", "events", "calendar", "completed")
+            else "home"
         )
         today = date.today()
         self.calendar_month = today.replace(day=1)
         self.calendar_selected_date = today
+        self.events_week_start = today - timedelta(days=today.weekday())
+        self.calendar_filter = "all"
+        self._window_sizes = {
+            "standard": STANDARD_WINDOW_SIZE,
+            "planner": PLANNER_WINDOW_SIZE,
+        }
         self._window_configured = False
         self.page.window.on_event = self._on_window_event
         self.rebuild()
         self.page.run_task(self._reminder_loop)
+        self.page.run_task(self._clock_loop)
 
     @property
     def settings(self):
@@ -1406,6 +1626,13 @@ class ZenFlowApp:
     def t(self, key, **values):
         return tr(self.language, key, **values)
 
+    def _current_datetime_label(self, now=None):
+        now = now or datetime.now().astimezone()
+        if self.language == "en":
+            return now.strftime("%A, %B %d, %Y  ·  %H:%M:%S")
+        weekdays = ("星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日")
+        return f"{now:%Y 年 %m 月 %d 日} {weekdays[now.weekday()]}  ·  {now:%H:%M:%S}"
+
     def _configure_page(self):
         colors = self.colors
         self.page.title = (
@@ -1416,6 +1643,29 @@ class ZenFlowApp:
             else self.t("app_title")
         )
         self.page.theme_mode = self.settings["theme"]
+        scrollbar_theme = ft.ScrollbarTheme(
+            thumb_visibility=True,
+            track_visibility=True,
+            thickness={
+                ft.ControlState.HOVERED: 10,
+                ft.ControlState.DRAGGED: 10,
+                ft.ControlState.DEFAULT: 7,
+            },
+            radius=8,
+            thumb_color={
+                ft.ControlState.HOVERED: colors["primary"],
+                ft.ControlState.DRAGGED: colors["primary"],
+                ft.ControlState.DEFAULT: colors["muted"],
+            },
+            track_color=colors["task_bg"],
+            track_border_color=colors["border"],
+            cross_axis_margin=5,
+            main_axis_margin=12,
+            min_thumb_length=72,
+            interactive=True,
+        )
+        self.page.theme = ft.Theme(scrollbar_theme=scrollbar_theme)
+        self.page.dark_theme = ft.Theme(scrollbar_theme=scrollbar_theme)
         self.page.padding = 16
         self.page.scroll = "auto"
         self.page.bgcolor = colors["background_start"]
@@ -1431,26 +1681,34 @@ class ZenFlowApp:
             self.page.window.maximized = False
             self.page.window.min_width = 380 if self.list_id else 600
             self.page.window.min_height = 480
-            self.page.window.width = (
-                520
-                if self.list_id
-                else 1180
-                if self.dashboard_view == "calendar"
-                else 900
-                if self.dashboard_view == "completed"
-                else 860
-            )
-            self.page.window.height = (
-                640
-                if self.list_id
-                else 760
-                if self.dashboard_view == "calendar"
-                else 700
-                if self.dashboard_view == "completed"
-                else 620
-            )
+            if self.list_id:
+                self.page.window.width = 520
+                self.page.window.height = 640
+            else:
+                width, height = self._window_sizes[self._window_size_group()]
+                self.page.window.width = width
+                self.page.window.height = height
             self.page.run_task(self.page.window.center)
             self._window_configured = True
+
+    def _window_size_group(self, view=None):
+        selected_view = view or self.dashboard_view
+        return "planner" if selected_view in ("events", "calendar") else "standard"
+
+    def _remember_window_size(self):
+        if self.list_id or not self._window_configured:
+            return
+        width = self.page.window.width
+        height = self.page.window.height
+        if width and height:
+            self._window_sizes[self._window_size_group()] = (width, height)
+
+    def _apply_window_size(self, view):
+        if self.list_id:
+            return
+        width, height = self._window_sizes[self._window_size_group(view)]
+        self.page.window.width = width
+        self.page.window.height = height
 
     def rebuild(self):
         self._configure_page()
@@ -1463,6 +1721,11 @@ class ZenFlowApp:
 
     def _build_dashboard(self):
         colors = self.colors
+        self.header_clock_text = ft.Text(
+            self._current_datetime_label(),
+            color=colors["muted"],
+            size=12,
+        )
         header = ft.ResponsiveRow(
             controls=[
                 ft.Row(
@@ -1482,16 +1745,12 @@ class ZenFlowApp:
                         ft.Column(
                             controls=[
                                 ft.Text(
-                                    self.t("dashboard_title"),
+                                    self.t(f"{self.dashboard_view}_subtitle"),
                                     size=26,
                                     weight="bold",
                                     color=colors["text"],
                                 ),
-                                ft.Text(
-                                    self.t(f"{self.dashboard_view}_subtitle"),
-                                    color=colors["primary"],
-                                    weight="w500",
-                                ),
+                                self.header_clock_text,
                             ],
                             spacing=0,
                         ),
@@ -1502,6 +1761,22 @@ class ZenFlowApp:
                 ),
                 ft.Row(
                     controls=[
+                        ft.IconButton(
+                            icon=ft.Icons.HOME_ROUNDED,
+                            icon_color=(
+                                "white"
+                                if self.dashboard_view == "home"
+                                else colors["muted"]
+                            ),
+                            bgcolor=(
+                                colors["primary"]
+                                if self.dashboard_view == "home"
+                                else None
+                            ),
+                            tooltip=self.t("home_view"),
+                            visual_density="compact",
+                            on_click=lambda _: self._set_dashboard_view("home"),
+                        ),
                         ft.IconButton(
                             icon=ft.Icons.VIEW_LIST_ROUNDED,
                             icon_color=(
@@ -1517,6 +1792,22 @@ class ZenFlowApp:
                             tooltip=self.t("lists_view"),
                             visual_density="compact",
                             on_click=lambda _: self._set_dashboard_view("lists"),
+                        ),
+                        ft.IconButton(
+                            icon=ft.Icons.EVENT_NOTE_ROUNDED,
+                            icon_color=(
+                                "white"
+                                if self.dashboard_view == "events"
+                                else colors["muted"]
+                            ),
+                            bgcolor=(
+                                colors["primary"]
+                                if self.dashboard_view == "events"
+                                else None
+                            ),
+                            tooltip=self.t("events_view"),
+                            visual_density="compact",
+                            on_click=lambda _: self._set_dashboard_view("events"),
                         ),
                         ft.IconButton(
                             icon=ft.Icons.CALENDAR_MONTH_ROUNDED,
@@ -1558,11 +1849,20 @@ class ZenFlowApp:
                             on_click=lambda _: self.open_settings_dialog(),
                         ),
                         ft.Button(
-                            content=self.t("new_list"),
+                            content=(
+                                self.t("new_event")
+                                if self.dashboard_view == "events"
+                                else self.t("new_list")
+                            ),
                             icon=ft.Icons.ADD,
                             bgcolor=colors["primary"],
                             color="white",
-                            on_click=lambda _: self.open_list_editor(),
+                            on_click=lambda _: (
+                                self.open_event_editor()
+                                if self.dashboard_view == "events"
+                                else self.open_list_editor()
+                            ),
+                            visible=self.dashboard_view in ("lists", "events"),
                             style=ft.ButtonStyle(
                                 shape=ft.RoundedRectangleBorder(radius=12),
                                 padding=ft.Padding.symmetric(horizontal=12, vertical=7),
@@ -1578,13 +1878,36 @@ class ZenFlowApp:
         )
 
         lists = self.store.data["lists"]
-        if self.dashboard_view == "calendar":
+        if self.dashboard_view == "home":
+            dashboard = self._build_home_view()
+        elif self.dashboard_view == "events":
+            dashboard = self._build_events_view()
+        elif self.dashboard_view == "calendar":
             dashboard = self._build_calendar_view()
         elif self.dashboard_view == "completed":
             dashboard = self._build_completed_view()
-        elif lists:
+        elif self.dashboard_view == "lists":
             dashboard = ft.ResponsiveRow(
-                controls=[self._make_card(todo_list) for todo_list in lists],
+                controls=[
+                    self._build_routines_view(as_list_card=True),
+                    *[self._make_card(todo_list) for todo_list in lists],
+                    *(
+                        []
+                        if lists
+                        else [
+                            ft.Container(
+                                content=ft.Text(
+                                    self.t("no_lists"),
+                                    size=16,
+                                    color=colors["muted"],
+                                ),
+                                alignment=ft.Alignment.CENTER,
+                                padding=40,
+                                col=12,
+                            )
+                        ]
+                    ),
+                ],
                 spacing=14,
                 run_spacing=14,
             )
@@ -1612,24 +1935,636 @@ class ZenFlowApp:
         self.page.add(header, ft.Container(height=14), dashboard)
 
     def _set_dashboard_view(self, view):
+        self._remember_window_size()
         self.dashboard_view = (
-            view if view in ("lists", "calendar", "completed") else "lists"
+            view
+            if view
+            in ("home", "lists", "events", "calendar", "completed")
+            else "home"
         )
-        if self.dashboard_view == "calendar":
-            self.page.window.width = 1180
-            self.page.window.height = 760
-        elif self.dashboard_view == "completed":
-            self.page.window.width = 900
-            self.page.window.height = 700
-        else:
-            self.page.window.width = 860
-            self.page.window.height = 620
-        self.page.run_task(self.page.window.center)
+        self._apply_window_size(self.dashboard_view)
         self.rebuild()
+
+    def _schedule_row(self, item, show_date=False):
+        colors = self.colors
+        accent = colors["palette"][item["color_key"]]["accent"]
+        is_event = item["kind"] in ("event", "routine_event")
+        time_label = self.t("all_day") if item["all_day"] else f"{item['start_at']:%H:%M}"
+        if is_event and item.get("end_at") and not item["all_day"]:
+            time_label += f" - {item['end_at']:%H:%M}"
+        if show_date:
+            date_label = (
+                item["start_at"].strftime("%b %d")
+                if self.language == "en"
+                else f"{item['start_at'].month} 月 {item['start_at'].day} 日"
+            )
+            time_label = f"{date_label} · {time_label}"
+        leading = (
+            ft.Container(
+                width=18,
+                height=18,
+                bgcolor=accent,
+                border_radius=9,
+                border=ft.Border.all(3, colors["surface"]),
+            )
+            if is_event
+            else ft.Checkbox(
+                value=item["completed"],
+                fill_color=accent,
+                check_color="white",
+                visual_density="compact",
+                on_change=lambda event, current=item: self._toggle_calendar_item(
+                    current, bool(event.control.value)
+                ),
+            )
+        )
+        meaning = (
+            self.t("routine_system")
+            if item["kind"].startswith("routine_")
+            else self.settings["event_color_meanings"].get(item["color_key"], "")
+            if is_event
+            else item["list_title"]
+        ) or self.t("uncategorized")
+        return ft.Container(
+            content=ft.Row(
+                controls=[
+                    leading,
+                    ft.Column(
+                        controls=[
+                            ft.Text(
+                                item["title"],
+                                size=14,
+                                weight="w600" if is_event else "normal",
+                                color=(
+                                    colors["muted"]
+                                    if item["completed"]
+                                    else colors["text"]
+                                ),
+                                style=ft.TextStyle(
+                                    decoration=(
+                                        "lineThrough" if item["completed"] else "none"
+                                    )
+                                ),
+                                overflow="ellipsis",
+                            ),
+                            ft.Text(
+                                f"{time_label} · {meaning}",
+                                size=10,
+                                color=accent,
+                            ),
+                        ],
+                        spacing=1,
+                        expand=True,
+                    ),
+                    ft.Icon(
+                        ft.Icons.CHEVRON_RIGHT_ROUNDED,
+                        size=17,
+                        color=colors["subtle"],
+                    ),
+                ],
+                spacing=10,
+                vertical_alignment="center",
+            ),
+            padding=ft.Padding.symmetric(horizontal=12, vertical=10),
+            bgcolor=colors["task_bg"],
+            border_radius=8,
+            on_click=lambda _, current=item: self._edit_calendar_item(current),
+        )
+
+    def _build_home_view(self):
+        colors = self.colors
+        today = date.today()
+        items = self._calendar_items(today, "all")
+        event_count = sum(item["kind"] in ("event", "routine_event") for item in items)
+        task_count = sum(item["kind"] in ("task", "routine_task") for item in items)
+        rows = [self._schedule_row(item) for item in items]
+        if not rows:
+            rows = [
+                ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            ft.Icon(
+                                ft.Icons.WB_SUNNY_OUTLINED,
+                                size=36,
+                                color=colors["subtle"],
+                            ),
+                            ft.Text(
+                                self.t("no_today_schedule"),
+                                color=colors["muted"],
+                            ),
+                        ],
+                        horizontal_alignment="center",
+                    ),
+                    padding=60,
+                    alignment=ft.Alignment.CENTER,
+                )
+            ]
+        return ft.Container(
+            content=ft.Column(
+                controls=[
+                    ft.Row(
+                        controls=[
+                            ft.Column(
+                                controls=[
+                                    ft.Text(
+                                        self.t("today_schedule"),
+                                        size=20,
+                                        weight="bold",
+                                        color=colors["text"],
+                                    ),
+                                    ft.Text(
+                                        self.t(
+                                            "today_summary",
+                                            events=event_count,
+                                            tasks=task_count,
+                                        ),
+                                        size=11,
+                                        color=colors["muted"],
+                                    ),
+                                ],
+                                spacing=1,
+                                expand=True,
+                            ),
+                            ft.Row(
+                                controls=[
+                                    ft.Button(
+                                        self.t("new_event"),
+                                        icon=ft.Icons.ADD_ROUNDED,
+                                        bgcolor=colors["primary"],
+                                        color="white",
+                                        on_click=lambda _: self.open_event_editor(
+                                            initial_date=today
+                                        ),
+                                    ),
+                                    ft.Button(
+                                        self.t("new_routine"),
+                                        icon=ft.Icons.REPEAT_ROUNDED,
+                                        bgcolor=colors["primary"],
+                                        color="white",
+                                        on_click=lambda _: self.open_routine_editor(),
+                                    ),
+                                ],
+                                spacing=8,
+                                tight=True,
+                            ),
+                        ],
+                        spacing=8,
+                    ),
+                    ft.Divider(height=10, color=colors["border"]),
+                    *rows,
+                ],
+                spacing=8,
+                width=720,
+            ),
+            padding=16,
+            bgcolor=colors["surface"],
+            border=ft.Border.all(1, colors["border"]),
+            border_radius=10,
+            alignment=ft.Alignment.TOP_CENTER,
+        )
+
+    def _build_routines_view(self, as_list_card=False):
+        colors = self.colors
+        rows = []
+        routines = sorted(
+            self.store.data.get("routines", []),
+            key=lambda item: (item["hour"], item["minute"], item["kind"]),
+        )
+        for routine in routines:
+            is_event = routine["kind"] == "event"
+            accent = colors["palette"][routine["color_key"]]["accent"]
+            meaning = self.t("routine_system")
+            rows.append(
+                ft.Container(
+                    content=ft.Row(
+                        controls=[
+                            ft.Container(
+                                width=18,
+                                height=18,
+                                bgcolor=accent,
+                                border_radius=9 if is_event else 4,
+                            ),
+                            ft.Column(
+                                controls=[
+                                    ft.Text(
+                                        routine["title"],
+                                        size=14,
+                                        weight="w600",
+                                        color=colors["text"],
+                                    ),
+                                    ft.Text(
+                                        f"{routine['hour']:02d}:{routine['minute']:02d} · "
+                                        f"{self.t('routine_event') if is_event else self.t('routine_task')} · {meaning}",
+                                        size=10,
+                                        color=accent,
+                                    ),
+                                ],
+                                spacing=1,
+                                expand=True,
+                            ),
+                            ft.IconButton(
+                                icon=ft.Icons.EDIT_ROUNDED,
+                                tooltip=self.t("edit_routine"),
+                                icon_color=colors["muted"],
+                                on_click=lambda _, routine_id=routine["id"]: self.open_routine_editor(
+                                    routine_id
+                                ),
+                            ),
+                            ft.IconButton(
+                                icon=ft.Icons.DELETE_OUTLINE_ROUNDED,
+                                tooltip=self.t("delete_routine"),
+                                icon_color=colors["danger"],
+                                on_click=lambda _, routine_id=routine["id"]: self._delete_routine(
+                                    routine_id
+                                ),
+                            ),
+                        ],
+                        spacing=10,
+                        vertical_alignment="center",
+                    ),
+                    padding=ft.Padding.symmetric(horizontal=12, vertical=9),
+                    bgcolor=colors["task_bg"],
+                    border_radius=8,
+                )
+            )
+        if not rows:
+            rows.append(
+                ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            ft.Icon(
+                                ft.Icons.REPEAT_ROUNDED,
+                                size=36,
+                                color=colors["subtle"],
+                            ),
+                            ft.Text(self.t("no_routines"), color=colors["muted"]),
+                        ],
+                        horizontal_alignment="center",
+                    ),
+                    padding=60,
+                    alignment=ft.Alignment.CENTER,
+                )
+            )
+        if as_list_card:
+            return ft.Container(
+                content=ft.Column(
+                    controls=[
+                        ft.Row(
+                            controls=[
+                                ft.Icon(
+                                    ft.Icons.REPEAT_ROUNDED,
+                                    color=colors["palette"][ROUTINE_COLOR_KEY]["accent"],
+                                ),
+                                ft.Text(self.t("routine_system"), size=18, weight="bold", color=colors["text"], expand=True),
+                                ft.IconButton(
+                                    icon=ft.Icons.ADD_ROUNDED,
+                                    tooltip=self.t("new_routine"),
+                                    icon_color=colors["primary"],
+                                    on_click=lambda _: self.open_routine_editor(),
+                                ),
+                            ],
+                            vertical_alignment="center",
+                        ),
+                        ft.Text(self.t("routine_intro"), size=10, color=colors["muted"]),
+                        ft.Divider(height=8, color=colors["border"]),
+                        *rows,
+                    ],
+                    spacing=7,
+                ),
+                padding=14,
+                bgcolor=colors["palette"][ROUTINE_COLOR_KEY]["card"],
+                border=ft.Border.all(1, colors["border"]),
+                border_radius=14,
+                margin=ft.Margin.symmetric(horizontal=12.5),
+                col={"xs": 12, "sm": 12, "md": 6, "lg": 4},
+            )
+        return ft.Container(
+            content=ft.Column(
+                controls=[
+                    ft.Row(
+                        controls=[
+                            ft.Column(
+                                controls=[
+                                    ft.Text(
+                                        self.t("routine_system"),
+                                        size=20,
+                                        weight="bold",
+                                        color=colors["text"],
+                                    ),
+                                    ft.Text(
+                                        self.t("routine_intro"),
+                                        size=11,
+                                        color=colors["muted"],
+                                    ),
+                                ],
+                                spacing=1,
+                                expand=True,
+                            ),
+                            ft.Button(
+                                self.t("new_routine"),
+                                icon=ft.Icons.ADD_ROUNDED,
+                                bgcolor=colors["primary"],
+                                color="white",
+                                on_click=lambda _: self.open_routine_editor(),
+                            ),
+                        ]
+                    ),
+                    ft.Divider(height=10, color=colors["border"]),
+                    *rows,
+                ],
+                spacing=8,
+                width=720,
+            ),
+            padding=16,
+            bgcolor=colors["surface"],
+            border=ft.Border.all(1, colors["border"]),
+            border_radius=10,
+            alignment=ft.Alignment.TOP_CENTER,
+        )
+
+    def _delete_routine(self, routine_id):
+        self.store.delete_routine(routine_id)
+        self.rebuild()
+
+    def _change_events_week(self, days):
+        self.events_week_start += timedelta(days=days)
+        self.rebuild()
+
+    def _go_to_current_events_week(self):
+        today = date.today()
+        self.events_week_start = today - timedelta(days=today.weekday())
+        self.rebuild()
+
+    @staticmethod
+    def _event_layout(events):
+        positioned = []
+        active = []
+        for event in sorted(events, key=lambda item: item["start_at"]):
+            active = [
+                item
+                for item in active
+                if item["end_at"] and item["end_at"] > event["start_at"]
+            ]
+            used_columns = {item["layout_column"] for item in active}
+            column = next(index for index in range(len(active) + 1) if index not in used_columns)
+            event_copy = dict(event)
+            event_copy["layout_column"] = column
+            active.append(event_copy)
+            column_count = max(item["layout_column"] for item in active) + 1
+            for item in active:
+                item["layout_columns"] = max(item.get("layout_columns", 1), column_count)
+            positioned.append(event_copy)
+        return positioned
+
+    def _build_event_day_card(self, selected_date):
+        colors = self.colors
+        all_events = self._calendar_items(selected_date, "event")
+        all_day_events = [item for item in all_events if item["all_day"]]
+        timed_events = [item for item in all_events if not item["all_day"]]
+        in_range = []
+        outside_range = []
+        day_start = datetime.combine(
+            selected_date, time(EVENTS_DAY_START_HOUR, 0)
+        ).astimezone()
+        day_end = datetime.combine(
+            selected_date, time(EVENTS_DAY_END_HOUR, 0)
+        ).astimezone()
+        for event in timed_events:
+            event_end = event.get("end_at") or event["start_at"] + timedelta(hours=1)
+            if event_end <= day_start or event["start_at"] >= day_end:
+                outside_range.append(event)
+            else:
+                event_copy = dict(event)
+                event_copy["layout_start"] = max(event["start_at"], day_start)
+                event_copy["layout_end"] = min(event_end, day_end)
+                in_range.append(event_copy)
+
+        grid_controls = []
+        for hour in range(EVENTS_DAY_START_HOUR, EVENTS_DAY_END_HOUR + 1):
+            top = (hour - EVENTS_DAY_START_HOUR) * EVENTS_HOUR_HEIGHT
+            grid_controls.extend(
+                [
+                    ft.Text(
+                        f"{hour:02d}:00",
+                        size=9,
+                        color=colors["muted"],
+                        left=4,
+                        top=max(0, top - 7),
+                        width=EVENTS_TIME_LABEL_WIDTH - 8,
+                        visible=hour <= 18,
+                    ),
+                    ft.Container(
+                        left=EVENTS_TIME_LABEL_WIDTH,
+                        right=0,
+                        top=top,
+                        height=1,
+                        bgcolor=colors["border"],
+                    ),
+                ]
+            )
+
+        event_area_width = EVENTS_TIMELINE_WIDTH - EVENTS_TIME_LABEL_WIDTH - 8
+        for event in self._event_layout(in_range):
+            accent = colors["palette"][event["color_key"]]["accent"]
+            minutes_from_start = (
+                event["layout_start"] - day_start
+            ).total_seconds() / 60
+            duration_minutes = max(
+                20, (event["layout_end"] - event["layout_start"]).total_seconds() / 60
+            )
+            top = minutes_from_start / 60 * EVENTS_HOUR_HEIGHT
+            height = max(24, duration_minutes / 60 * EVENTS_HOUR_HEIGHT)
+            columns = event.get("layout_columns", 1)
+            gap = 3
+            width = (event_area_width - gap * (columns - 1)) / columns
+            left = (
+                EVENTS_TIME_LABEL_WIDTH
+                + 4
+                + event["layout_column"] * (width + gap)
+            )
+            meaning = self.settings["event_color_meanings"].get(
+                event["color_key"], ""
+            ) or self.t("uncategorized")
+            grid_controls.append(
+                ft.Container(
+                    content=ft.Column(
+                        controls=[
+                            ft.Text(
+                                event["title"],
+                                size=10,
+                                weight="bold",
+                                color="white",
+                                overflow="ellipsis",
+                            ),
+                            ft.Text(
+                                f"{event['start_at']:%H:%M} - {(event.get('end_at') or event['start_at'] + timedelta(hours=1)):%H:%M}",
+                                size=8,
+                                color="white",
+                            ),
+                            ft.Text(
+                                meaning,
+                                size=8,
+                                color="white",
+                                overflow="ellipsis",
+                                visible=height >= 52,
+                            ),
+                        ],
+                        spacing=0,
+                    ),
+                    left=left,
+                    top=top,
+                    width=width,
+                    height=height,
+                    padding=5,
+                    bgcolor=accent,
+                    border_radius=5,
+                    tooltip=f"{event['title']} · {event['start_at']:%H:%M}",
+                    on_click=lambda _, current=event: self._edit_calendar_item(
+                        current
+                    ),
+                )
+            )
+
+        all_day_controls = []
+        for event in all_day_events:
+            accent = colors["palette"][event["color_key"]]["accent"]
+            all_day_controls.append(
+                ft.Container(
+                    content=ft.Text(
+                        event["title"], size=9, color="white", overflow="ellipsis"
+                    ),
+                    padding=6,
+                    bgcolor=accent,
+                    border_radius=5,
+                    on_click=lambda _, current=event: self._edit_calendar_item(
+                        current
+                    ),
+                )
+            )
+        outside_controls = [
+            self._schedule_row(event) for event in outside_range
+        ]
+        weekday = (
+            selected_date.strftime("%A")
+            if self.language == "en"
+            else ("星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日")[
+                selected_date.weekday()
+            ]
+        )
+        return ft.Container(
+            content=ft.Column(
+                controls=[
+                    ft.Row(
+                        controls=[
+                            ft.Column(
+                                controls=[
+                                    ft.Text(
+                                        weekday,
+                                        size=15,
+                                        weight="bold",
+                                        color=colors["text"],
+                                    ),
+                                    ft.Text(
+                                        selected_date.strftime("%Y-%m-%d"),
+                                        size=10,
+                                        color=colors["muted"],
+                                    ),
+                                ],
+                                spacing=0,
+                                expand=True,
+                            ),
+                            ft.IconButton(
+                                icon=ft.Icons.ADD_ROUNDED,
+                                tooltip=self.t("new_event"),
+                                icon_size=17,
+                                icon_color=colors["primary"],
+                                on_click=lambda _, chosen=selected_date: self.open_event_editor(
+                                    initial_date=chosen
+                                ),
+                            ),
+                        ]
+                    ),
+                    ft.Column(controls=all_day_controls, spacing=4),
+                    ft.Stack(
+                        controls=grid_controls,
+                        width=EVENTS_TIMELINE_WIDTH,
+                        height=EVENTS_TIMELINE_HEIGHT,
+                    ),
+                    ft.Column(controls=outside_controls, spacing=5),
+                ],
+                spacing=6,
+            ),
+            width=EVENTS_TIMELINE_WIDTH + 24,
+            padding=12,
+            bgcolor=colors["surface"],
+            border=ft.Border.all(1, colors["border"]),
+            border_radius=8,
+        )
+
+    def _build_events_view(self):
+        colors = self.colors
+        week_start = getattr(
+            self,
+            "events_week_start",
+            date.today() - timedelta(days=date.today().weekday()),
+        )
+        week_end = week_start + timedelta(days=6)
+        week_label = (
+            f"{week_start:%b %d} - {week_end:%b %d, %Y}"
+            if self.language == "en"
+            else f"{week_start:%Y 年 %m 月 %d 日} - {week_end:%m 月 %d 日}"
+        )
+        day_cards = [
+            self._build_event_day_card(week_start + timedelta(days=offset))
+            for offset in range(7)
+        ]
+        return ft.Column(
+            controls=[
+                ft.Row(
+                    controls=[
+                        ft.IconButton(
+                            icon=ft.Icons.CHEVRON_LEFT_ROUNDED,
+                            tooltip=self.t("previous_week"),
+                            on_click=lambda _: self._change_events_week(-7),
+                        ),
+                        ft.Text(
+                            week_label,
+                            size=17,
+                            weight="bold",
+                            color=colors["text"],
+                            expand=True,
+                            text_align="center",
+                        ),
+                        ft.TextButton(
+                            self.t("this_week"),
+                            on_click=lambda _: self._go_to_current_events_week(),
+                        ),
+                        ft.IconButton(
+                            icon=ft.Icons.CHEVRON_RIGHT_ROUNDED,
+                            tooltip=self.t("next_week"),
+                            on_click=lambda _: self._change_events_week(7),
+                        ),
+                    ],
+                    vertical_alignment="center",
+                ),
+                ft.Container(
+                    content=ft.Row(
+                        controls=day_cards,
+                        spacing=12,
+                        scroll="always",
+                        vertical_alignment="start",
+                    ),
+                    padding=ft.Padding.only(left=10, top=8, right=10, bottom=20),
+                    bgcolor=colors["task_bg"],
+                    border=ft.Border.all(1, colors["border"]),
+                    border_radius=8,
+                ),
+            ],
+            spacing=10,
+        )
 
     def _completed_items(self):
         items = []
-        lists_by_id = {item["id"]: item for item in self.store.data["lists"]}
         for todo_list in self.store.data["lists"]:
             for task in todo_list["tasks"]:
                 if not task.get("completed"):
@@ -1649,33 +2584,6 @@ class ZenFlowApp:
                         ),
                     }
                 )
-        for event in self.store.data.get("events", []):
-            if not event.get("completed"):
-                continue
-            completed_at = _parse_datetime(event.get("completed_at"))
-            linked_list = lists_by_id.get(event.get("list_id"))
-            items.append(
-                {
-                    "kind": "event",
-                    "id": event["id"],
-                    "list_id": event.get("list_id"),
-                    "list_title": (
-                        linked_list["title"]
-                        if linked_list
-                        else self.t("independent_event")
-                    ),
-                    "title": event["title"],
-                    "color_key": (
-                        linked_list["color_key"]
-                        if linked_list
-                        else event["color_key"]
-                    ),
-                    "completed": True,
-                    "completed_at": (
-                        completed_at.astimezone() if completed_at else None
-                    ),
-                }
-            )
         return sorted(
             items,
             key=lambda item: (
@@ -1948,65 +2856,106 @@ class ZenFlowApp:
             key=lambda item: (item["due_at"], item["task"]["completed"]),
         )
 
-    def _calendar_items(self, selected_date=None):
+    def _calendar_items(self, selected_date=None, kind_filter=None):
+        kind_filter = kind_filter or getattr(self, "calendar_filter", "all")
+        if kind_filter not in ("all", "event", "task"):
+            kind_filter = "all"
         items = []
         lists_by_id = {item["id"]: item for item in self.store.data["lists"]}
-        for todo_list in self.store.data["lists"]:
-            for task in todo_list["tasks"]:
-                start_at = _parse_datetime(task.get("due_at"))
+        if kind_filter in ("all", "task"):
+            for todo_list in self.store.data["lists"]:
+                for task in todo_list["tasks"]:
+                    start_at = _parse_datetime(task.get("due_at"))
+                    if start_at is None or (
+                        selected_date is not None and start_at.date() != selected_date
+                    ):
+                        continue
+                    items.append(
+                        {
+                            "kind": "task",
+                            "id": task["id"],
+                            "list_id": todo_list["id"],
+                            "list_title": todo_list["title"],
+                            "title": task["text"],
+                            "notes": "",
+                            "color_key": todo_list["color_key"],
+                            "start_at": start_at,
+                            "end_at": None,
+                            "all_day": bool(task.get("all_day", False)),
+                            "completed": task["completed"],
+                        }
+                    )
+        if kind_filter in ("all", "event"):
+            for event in self.store.data.get("events", []):
+                start_at = _parse_datetime(event.get("start_at"))
                 if start_at is None or (
                     selected_date is not None and start_at.date() != selected_date
                 ):
                     continue
+                event_meaning = self.settings["event_color_meanings"].get(
+                    event["color_key"], ""
+                ) or self.t("uncategorized")
                 items.append(
                     {
-                        "kind": "task",
-                        "id": task["id"],
-                        "list_id": todo_list["id"],
-                        "list_title": todo_list["title"],
-                        "title": task["text"],
-                        "notes": "",
-                        "color_key": todo_list["color_key"],
+                        "kind": "event",
+                        "id": event["id"],
+                        "list_id": event.get("list_id"),
+                        "list_title": event_meaning,
+                        "title": event["title"],
+                        "notes": event.get("notes", ""),
+                        "color_key": event["color_key"],
                         "start_at": start_at,
-                        "end_at": None,
-                        "all_day": bool(task.get("all_day", False)),
-                        "completed": task["completed"],
+                        "end_at": _parse_datetime(event.get("end_at")),
+                        "all_day": bool(event.get("all_day", False)),
+                        "completed": False,
                     }
                 )
-        for event in self.store.data.get("events", []):
-            start_at = _parse_datetime(event.get("start_at"))
-            if start_at is None or (
-                selected_date is not None and start_at.date() != selected_date
-            ):
-                continue
-            todo_list = lists_by_id.get(event.get("list_id"))
-            items.append(
-                {
-                    "kind": "event",
-                    "id": event["id"],
-                    "list_id": event.get("list_id"),
-                    "list_title": (
-                        todo_list["title"]
-                        if todo_list
-                        else self.t("independent_event")
-                    ),
-                    "title": event["title"],
-                    "notes": event.get("notes", ""),
-                    "color_key": (
-                        todo_list["color_key"] if todo_list else event["color_key"]
-                    ),
-                    "start_at": start_at,
-                    "end_at": _parse_datetime(event.get("end_at")),
-                    "all_day": bool(event.get("all_day", False)),
-                    "completed": event["completed"],
-                }
-            )
+        routine_dates = [selected_date] if selected_date else []
+        if routine_dates:
+            for routine in self.store.data.get("routines", []):
+                if kind_filter not in ("all", routine["kind"]):
+                    continue
+                for routine_date in routine_dates:
+                    start_at = datetime.combine(
+                        routine_date, time(routine["hour"], routine["minute"])
+                    ).astimezone()
+                    is_event = routine["kind"] == "event"
+                    completed = (
+                        routine_date.isoformat()
+                        in routine.get("completed_dates", [])
+                        if not is_event
+                        else False
+                    )
+                    meaning = self.t("routine_system")
+                    items.append(
+                        {
+                            "kind": f"routine_{routine['kind']}",
+                            "id": routine["id"],
+                            "list_id": None,
+                            "list_title": meaning,
+                            "title": routine["title"],
+                            "notes": "",
+                            "color_key": routine["color_key"],
+                            "start_at": start_at,
+                            "end_at": (
+                                start_at + timedelta(
+                                    minutes=routine["duration_minutes"]
+                                )
+                                if is_event
+                                else None
+                            ),
+                            "all_day": False,
+                            "completed": completed,
+                            "routine_date": routine_date,
+                        }
+                    )
         return sorted(
             items,
             key=lambda item: (
+                item["start_at"].date(),
                 not item["all_day"],
-                item["start_at"],
-                item["completed"],
+                item["start_at"].time(),
+                item["kind"] in ("task", "routine_task") and item["completed"],
             ),
         )
 
@@ -2055,27 +3004,35 @@ class ZenFlowApp:
         self.rebuild()
 
     def _edit_calendar_item(self, item):
-        if item["kind"] == "task":
+        if item["kind"].startswith("routine_"):
+            self.open_routine_editor(item["id"])
+        elif item["kind"] == "task":
             self.open_task_editor(item["list_id"], item["id"])
         else:
             self.open_event_editor(item["id"])
 
     def _toggle_calendar_item(self, item, completed):
-        if item["kind"] == "task":
-            self.store.set_task_completed(item["list_id"], item["id"], completed)
-        else:
-            self.store.set_event_completed(item["id"], completed)
+        if item["kind"] == "routine_task":
+            self.store.set_routine_completed(
+                item["id"], item["routine_date"], completed
+            )
+            self.rebuild()
+            return
+        if item["kind"] != "task":
+            return
+        self.store.set_task_completed(item["list_id"], item["id"], completed)
         self.rebuild()
 
     def _calendar_chip(self, item):
         colors = self.colors
         accent = colors["palette"][item["color_key"]]["accent"]
+        time_prefix = "" if item["all_day"] else f"{item['start_at']:%H:%M} "
         chip = ft.Container(
             content=ft.Row(
                 controls=[
                     ft.Container(width=4, height=16, bgcolor=accent, border_radius=2),
                     ft.Text(
-                        item["title"],
+                        f"{time_prefix}{item['title']}",
                         size=9,
                         color=colors["muted"] if item["completed"] else colors["text"],
                         overflow="ellipsis",
@@ -2091,6 +3048,8 @@ class ZenFlowApp:
             on_click=lambda _: self._edit_calendar_item(item),
             tooltip=f"{item['list_title']} · {item['title']}",
         )
+        if item["kind"].startswith("routine_"):
+            return chip
         return ft.Draggable(
             group="calendar-item",
             data=self._drag_data(item),
@@ -2121,9 +3080,26 @@ class ZenFlowApp:
         self.calendar_selected_date = today
         self.rebuild()
 
+    def _set_calendar_filter(self, event):
+        selected = event.control.selected
+        value = next(iter(selected), "all") if selected else "all"
+        self.calendar_filter = value if value in ("all", "event", "task") else "all"
+        self.rebuild()
+
     def _build_calendar_view(self):
         colors = self.colors
+        calendar_filter = getattr(self, "calendar_filter", "all")
         scheduled = self._calendar_items()
+        month_days = calendar.monthrange(
+            self.calendar_month.year, self.calendar_month.month
+        )[1]
+        for day_number in range(1, month_days + 1):
+            day_date = self.calendar_month.replace(day=day_number)
+            scheduled.extend(
+                item
+                for item in self._calendar_items(day_date, calendar_filter)
+                if item["kind"].startswith("routine_")
+            )
         items_by_date = {}
         for item in scheduled:
             items_by_date.setdefault(item["start_at"].date(), []).append(item)
@@ -2330,36 +3306,69 @@ class ZenFlowApp:
                 )
             week_rows.append(ft.Row(controls=day_cells, spacing=4))
 
+        filter_selector = ft.SegmentedButton(
+            segments=[
+                ft.Segment(
+                    value="all",
+                    icon=ft.Icons.CALENDAR_VIEW_MONTH_ROUNDED,
+                    label=self.t("calendar_filter_all"),
+                ),
+                ft.Segment(
+                    value="event",
+                    icon=ft.Icons.EVENT_ROUNDED,
+                    label=self.t("calendar_filter_events"),
+                ),
+                ft.Segment(
+                    value="task",
+                    icon=ft.Icons.CHECKLIST_ROUNDED,
+                    label=self.t("calendar_filter_tasks"),
+                ),
+            ],
+            selected=[calendar_filter],
+            on_change=self._set_calendar_filter,
+        )
         calendar_card = ft.Container(
             content=ft.Column(
                 controls=[
-                    ft.Row(
+                    ft.Column(
                         controls=[
-                            ft.IconButton(
-                                icon=ft.Icons.CHEVRON_LEFT_ROUNDED,
-                                tooltip=self.t("previous_month"),
-                                on_click=lambda _: self._change_calendar_month(-1),
+                            ft.Row(
+                                controls=[
+                                    ft.IconButton(
+                                        icon=ft.Icons.CHEVRON_LEFT_ROUNDED,
+                                        tooltip=self.t("previous_month"),
+                                        on_click=lambda _: self._change_calendar_month(-1),
+                                    ),
+                                    ft.Text(
+                                        (
+                                            self.calendar_month.strftime("%B %Y")
+                                            if self.language == "en"
+                                            else f"{self.calendar_month.year} 年 {self.calendar_month.month} 月"
+                                        ),
+                                        size=18,
+                                        weight="bold",
+                                        color=colors["text"],
+                                        expand=True,
+                                        text_align="center",
+                                    ),
+                                    ft.IconButton(
+                                        icon=ft.Icons.CHEVRON_RIGHT_ROUNDED,
+                                        tooltip=self.t("next_month"),
+                                        on_click=lambda _: self._change_calendar_month(1),
+                                    ),
+                                    ft.TextButton(
+                                        self.t("today"),
+                                        on_click=lambda _: self._go_to_today(),
+                                    ),
+                                ],
+                                vertical_alignment="center",
                             ),
-                            ft.Text(
-                                (
-                                    self.calendar_month.strftime("%B %Y")
-                                    if self.language == "en"
-                                    else f"{self.calendar_month.year} 年 {self.calendar_month.month} 月"
-                                ),
-                                size=18,
-                                weight="bold",
-                                color=colors["text"],
-                                expand=True,
-                                text_align="center",
+                            ft.Row(
+                                controls=[filter_selector],
+                                alignment="center",
                             ),
-                            ft.IconButton(
-                                icon=ft.Icons.CHEVRON_RIGHT_ROUNDED,
-                                tooltip=self.t("next_month"),
-                                on_click=lambda _: self._change_calendar_month(1),
-                            ),
-                            ft.TextButton(self.t("today"), on_click=lambda _: self._go_to_today()),
                         ],
-                        vertical_alignment="center",
+                        spacing=5,
                     ),
                     weekday_header,
                     *week_rows,
@@ -2370,7 +3379,7 @@ class ZenFlowApp:
             bgcolor=colors["surface"],
             border=ft.Border.all(1, colors["border"]),
             border_radius=12,
-            col={"xs": 12, "lg": 6},
+            col={"xs": 12, "lg": 8 if calendar_filter == "event" else 6},
         )
 
         agenda_items = []
@@ -2379,20 +3388,26 @@ class ZenFlowApp:
             time_label = self.t("all_day") if item["all_day"] else f"{item['start_at']:%H:%M}"
             if item["end_at"] and not item["all_day"]:
                 time_label += f" - {item['end_at']:%H:%M}"
-            agenda_items.append(
-                ft.Draggable(
-                    group="calendar-item",
-                    data=self._drag_data(item),
-                    content=ft.Container(
+            agenda_content = ft.Container(
                         content=ft.Row(
                             controls=[
-                                ft.Checkbox(
-                                    value=item["completed"],
-                                    fill_color=accent,
-                                    visual_density="compact",
-                                    on_change=lambda event, current=item: self._toggle_calendar_item(
-                                        current, bool(event.control.value)
-                                    ),
+                                (
+                                    ft.Container(
+                                        width=18,
+                                        height=18,
+                                        bgcolor=accent,
+                                        border_radius=9,
+                                        border=ft.Border.all(3, colors["surface"]),
+                                    )
+                                    if item["kind"] in ("event", "routine_event")
+                                    else ft.Checkbox(
+                                        value=item["completed"],
+                                        fill_color=accent,
+                                        visual_density="compact",
+                                        on_change=lambda event, current=item: self._toggle_calendar_item(
+                                            current, bool(event.control.value)
+                                        ),
+                                    )
                                 ),
                                 ft.Container(width=4, height=38, bgcolor=accent, border_radius=3),
                                 ft.Column(
@@ -2400,9 +3415,19 @@ class ZenFlowApp:
                                         ft.Text(
                                             item["title"],
                                             size=12,
-                                            color=colors["muted"] if item["completed"] else colors["text"],
+                                            color=(
+                                                colors["muted"]
+                                                if item["kind"] in ("task", "routine_task")
+                                                and item["completed"]
+                                                else colors["text"]
+                                            ),
                                             style=ft.TextStyle(
-                                                decoration="lineThrough" if item["completed"] else "none"
+                                                decoration=(
+                                                    "lineThrough"
+                                                    if item["kind"] in ("task", "routine_task")
+                                                    and item["completed"]
+                                                    else "none"
+                                                )
                                             ),
                                             overflow="ellipsis",
                                         ),
@@ -2423,7 +3448,15 @@ class ZenFlowApp:
                         bgcolor=colors["task_bg"],
                         border_radius=8,
                         on_click=lambda _, current=item: self._edit_calendar_item(current),
-                    ),
+                    )
+            if item["kind"].startswith("routine_"):
+                agenda_items.append(agenda_content)
+            else:
+                agenda_items.append(
+                    ft.Draggable(
+                    group="calendar-item",
+                    data=self._drag_data(item),
+                    content=agenda_content,
                     content_feedback=ft.Container(
                         content=ft.Text(item["title"], size=11, color="white"),
                         width=180,
@@ -2432,7 +3465,7 @@ class ZenFlowApp:
                         border_radius=7,
                     ),
                 )
-            )
+                )
         if not agenda_items:
             agenda_items.append(
                 ft.Container(
@@ -2495,10 +3528,14 @@ class ZenFlowApp:
             bgcolor=colors["surface"],
             border=ft.Border.all(1, colors["border"]),
             border_radius=12,
-            col={"xs": 12, "lg": 3},
+            col={"xs": 12, "lg": 4 if calendar_filter == "event" else 3},
         )
         return ft.ResponsiveRow(
-            controls=[pool, calendar_card, agenda_card],
+            controls=(
+                [calendar_card, agenda_card]
+                if calendar_filter == "event"
+                else [pool, calendar_card, agenda_card]
+            ),
             spacing=10,
             run_spacing=10,
         )
@@ -2552,7 +3589,7 @@ class ZenFlowApp:
         )
 
     def _make_card(self, todo_list, standalone=False):
-        return TodoListCard(
+        card = TodoListCard(
             todo_list,
             self.settings,
             self._add_task,
@@ -2565,6 +3602,9 @@ class ZenFlowApp:
             None if standalone else self.confirm_delete_list,
             standalone=standalone,
         )
+        if not standalone:
+            card.margin = ft.Margin.symmetric(horizontal=12.5)
+        return card
 
     def _add_task(self, list_id, text):
         self.store.add_task(list_id, text)
@@ -2782,24 +3822,13 @@ class ZenFlowApp:
             max_lines=3,
             max_length=500,
         )
-        list_selector = ft.Dropdown(
-            label=self.t("linked_list"),
-            value=event.get("list_id") if event and event.get("list_id") else "none",
-            options=[ft.DropdownOption(key="none", text=self.t("no_linked_list"))]
-            + [
-                ft.DropdownOption(key=todo_list["id"], text=todo_list["title"])
-                for todo_list in self.store.data["lists"]
-            ],
-            leading_icon=ft.Icons.LIST_ALT_ROUNDED,
-            dense=True,
-        )
         color_selector = ft.Dropdown(
             label=self.t("event_color"),
             value=event.get("color_key", "coral") if event else "coral",
             options=[
                 ft.DropdownOption(
                     key=key,
-                    text=self.settings["color_meanings"].get(key, key) or key,
+                    text=self.settings["event_color_meanings"].get(key, key) or key,
                 )
                 for key in COLOR_KEYS
             ],
@@ -2911,14 +3940,11 @@ class ZenFlowApp:
             reminder_minutes = reminder_options(self.language).get(
                 reminder_selector.value or "none", (None, self.t("reminder_none"))
             )[0]
-            selected_list_id = (
-                None if list_selector.value in (None, "none") else list_selector.value
-            )
             kwargs = {
                 "title": title,
                 "start_at": start_at.isoformat(timespec="seconds"),
                 "end_at": end_at.isoformat(timespec="seconds") if end_at else None,
-                "list_id": selected_list_id,
+                "list_id": None,
                 "color_key": color_selector.value or "coral",
                 "notes": (notes_input.value or "").strip(),
                 "reminder_minutes": reminder_minutes,
@@ -2970,7 +3996,6 @@ class ZenFlowApp:
                             wrap=True,
                         ),
                         all_day_switch,
-                        list_selector,
                         color_selector,
                         reminder_selector,
                         notes_input,
@@ -2991,17 +4016,191 @@ class ZenFlowApp:
             )
         )
 
+    def open_routine_editor(self, routine_id=None):
+        routine = next(
+            (
+                item
+                for item in self.store.data.get("routines", [])
+                if item["id"] == routine_id
+            ),
+            None,
+        )
+        routine_kind = [routine["kind"] if routine else "task"]
+        routine_time = [
+            time(routine["hour"], routine["minute"]) if routine else time(8, 0)
+        ]
+        title_input = ft.TextField(
+            label=self.t("routine_title"),
+            value=routine["title"] if routine else "",
+            autofocus=True,
+            max_length=120,
+        )
+        kind_selector = ft.SegmentedButton(
+            segments=[
+                ft.Segment(
+                    value="event",
+                    icon=ft.Icons.EVENT_ROUNDED,
+                    label=self.t("routine_event"),
+                ),
+                ft.Segment(
+                    value="task",
+                    icon=ft.Icons.CHECK_BOX_OUTLINED,
+                    label=self.t("routine_task"),
+                ),
+            ],
+            selected=[routine_kind[0]],
+        )
+        time_button = ft.Button(
+            routine_time[0].strftime("%H:%M"),
+            icon=ft.Icons.SCHEDULE_ROUNDED,
+        )
+        duration_input = ft.TextField(
+            label=self.t("routine_duration"),
+            value=str(routine["duration_minutes"] if routine else 60),
+            keyboard_type="number",
+            dense=True,
+        )
+        color_selector = ft.Dropdown(
+            label=self.t("event_color"),
+            value=ROUTINE_COLOR_KEY,
+            options=[
+                ft.DropdownOption(
+                    key=ROUTINE_COLOR_KEY,
+                    text=self.t("routine_system"),
+                )
+            ],
+            leading_icon=ft.Icons.PALETTE_OUTLINED,
+            dense=True,
+            disabled=True,
+        )
+
+        def refresh_kind_controls():
+            selected_kind = (
+                next(iter(kind_selector.selected), "task")
+                if kind_selector.selected
+                else "task"
+            )
+            routine_kind[0] = selected_kind
+            duration_input.visible = selected_kind == "event"
+            color_selector.options = [
+                ft.DropdownOption(
+                    key=ROUTINE_COLOR_KEY,
+                    text=self.t("routine_system"),
+                )
+            ]
+
+        def change_kind(_):
+            refresh_kind_controls()
+            duration_input.update()
+            color_selector.update()
+
+        def pick_time(_):
+            def selected(event):
+                routine_time[0] = event.control.value
+                time_button.content = routine_time[0].strftime("%H:%M")
+                time_button.update()
+
+            self.page.show_dialog(
+                ft.TimePicker(
+                    value=routine_time[0],
+                    help_text=self.t("routine_time"),
+                    cancel_text=self.t("cancel"),
+                    confirm_text=self.t("confirm"),
+                    on_change=selected,
+                )
+            )
+
+        def submit(_):
+            title = (title_input.value or "").strip()
+            if not title:
+                title_input.error = self.t("routine_title_required")
+                title_input.update()
+                return
+            try:
+                duration = int(duration_input.value or 60)
+            except (TypeError, ValueError):
+                duration = 0
+            if routine_kind[0] == "event" and duration <= 0:
+                duration_input.error = self.t("routine_duration_error")
+                duration_input.update()
+                return
+            kwargs = {
+                "kind": routine_kind[0],
+                "title": title,
+                "hour": routine_time[0].hour,
+                "minute": routine_time[0].minute,
+                "duration_minutes": duration if routine_kind[0] == "event" else 1,
+                "color_key": ROUTINE_COLOR_KEY,
+            }
+            if routine:
+                self.store.update_routine(routine_id, **kwargs)
+            else:
+                self.store.add_routine(**kwargs)
+            self.page.pop_dialog()
+            self.rebuild()
+
+        kind_selector.on_change = change_kind
+        time_button.on_click = pick_time
+        refresh_kind_controls()
+        self.page.show_dialog(
+            ft.AlertDialog(
+                modal=True,
+                title=ft.Text(
+                    self.t("edit_routine") if routine else self.t("new_routine")
+                ),
+                content=ft.Column(
+                    controls=[
+                        kind_selector,
+                        title_input,
+                        ft.Row(
+                            controls=[time_button, duration_input],
+                            spacing=8,
+                        ),
+                        color_selector,
+                    ],
+                    spacing=10,
+                    tight=True,
+                    width=410,
+                ),
+                actions=[
+                    ft.TextButton(
+                        self.t("cancel"),
+                        on_click=lambda _: self.page.pop_dialog(),
+                    ),
+                    ft.Button(
+                        self.t("save"),
+                        bgcolor=self.colors["primary"],
+                        color="white",
+                        on_click=submit,
+                    ),
+                ],
+                actions_alignment="end",
+            )
+        )
+
     def _delete_task(self, list_id, task_id):
         self.store.delete_task(list_id, task_id)
         self.rebuild()
 
     def _on_window_event(self, event):
-        if event.type == ft.WindowEventType.FOCUS:
+        if event.type in (ft.WindowEventType.RESIZE, ft.WindowEventType.RESIZED):
+            self._remember_window_size()
+        elif event.type == ft.WindowEventType.FOCUS:
             if self.page.window.badge_label:
                 self.page.window.badge_label = ""
                 self.page.window.update()
             self.store.reload()
             self.rebuild()
+
+    async def _clock_loop(self):
+        while True:
+            await asyncio.sleep(1)
+            try:
+                if hasattr(self, "header_clock_text"):
+                    self.header_clock_text.value = self._current_datetime_label()
+                    self.header_clock_text.update()
+            except Exception:
+                return
 
     async def _reminder_loop(self):
         while True:
@@ -3052,12 +4251,14 @@ class ZenFlowApp:
             creationflags=creation_flags,
         )
 
-    def _color_swatch(self, color_key, selected, on_click, theme_name=None):
+    def _color_swatch(
+        self, color_key, selected, on_click, theme_name=None, meanings=None
+    ):
         colors = theme_tokens(theme_name or self.settings["theme"])
         accent = colors["palette"][color_key]["accent"]
-        meaning = self.settings["color_meanings"].get(color_key, "") or self.t(
-            "uncategorized"
-        )
+        meaning = (meanings or self.settings["color_meanings"]).get(
+            color_key, ""
+        ) or self.t("uncategorized")
         return ft.Container(
             width=40,
             height=40,
@@ -3186,6 +4387,16 @@ class ZenFlowApp:
             )
             for key in COLOR_KEYS
         }
+        event_meaning_inputs = {
+            key: ft.TextField(
+                label=self.t("color_meaning_label"),
+                value=self.settings["event_color_meanings"].get(key, ""),
+                max_length=16,
+                dense=True,
+                expand=True,
+            )
+            for key in COLOR_KEYS
+        }
         meaning_rows = []
         for key in COLOR_KEYS:
             meaning_rows.append(
@@ -3193,6 +4404,22 @@ class ZenFlowApp:
                     controls=[
                         self._color_swatch(key, False, None),
                         meaning_inputs[key],
+                    ],
+                    spacing=12,
+                )
+            )
+        event_meaning_rows = []
+        for key in COLOR_KEYS:
+            event_meaning_rows.append(
+                ft.Row(
+                    controls=[
+                        self._color_swatch(
+                            key,
+                            False,
+                            None,
+                            meanings=self.settings["event_color_meanings"],
+                        ),
+                        event_meaning_inputs[key],
                     ],
                     spacing=12,
                 )
@@ -3208,7 +4435,13 @@ class ZenFlowApp:
             meanings = {
                 key: (meaning_inputs[key].value or "").strip() for key in COLOR_KEYS
             }
-            self.store.update_settings(selected_theme, meanings, selected_language)
+            event_meanings = {
+                key: (event_meaning_inputs[key].value or "").strip()
+                for key in COLOR_KEYS
+            }
+            self.store.update_settings(
+                selected_theme, meanings, selected_language, event_meanings
+            )
             self.page.pop_dialog()
             self.rebuild()
 
@@ -3236,8 +4469,11 @@ class ZenFlowApp:
                     ft.Text(self.t("appearance"), weight="w500"),
                     theme_selector,
                     ft.Divider(height=12, color=self.colors["border"]),
-                    ft.Text(self.t("color_labels"), weight="w500"),
+                    ft.Text(self.t("todo_color_labels"), weight="w500"),
                     *meaning_rows,
+                    ft.Divider(height=12, color=self.colors["border"]),
+                    ft.Text(self.t("event_color_labels"), weight="w500"),
+                    *event_meaning_rows,
                     ft.Divider(height=12, color=self.colors["border"]),
                     ft.Text(self.t("local_data"), weight="w500"),
                     ft.Row(
@@ -3257,7 +4493,7 @@ class ZenFlowApp:
                     ),
                 ],
                 spacing=12,
-                height=520,
+                height=600,
                 scroll="auto",
             ),
             actions=[
@@ -3301,7 +4537,7 @@ class ZenFlowApp:
         self.page.show_dialog(dialog)
 
 
-def main(page: ft.Page, list_id=None, initial_view="lists"):
+def main(page: ft.Page, list_id=None, initial_view="home"):
     page.data = ZenFlowApp(page, list_id=list_id, initial_view=initial_view)
 
 
@@ -3336,7 +4572,7 @@ def run():
                 if args.completed and not args.list_id
                 else "calendar"
                 if args.calendar and not args.list_id
-                else "lists"
+                else "home"
             ),
         )
     )

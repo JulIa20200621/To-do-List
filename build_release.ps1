@@ -27,7 +27,8 @@ if ($fletCommand) {
     }
 }
 
-$releaseDir = Join-Path $projectDir "release"
+$releaseDir = Join-Path $projectDir "release\v1.3.3"
+$releaseName = "ZenFlow-v1.3.3-windows-x64"
 New-Item -ItemType Directory -Force -Path $releaseDir | Out-Null
 
 $previousFletViewPath = $env:FLET_VIEW_PATH
@@ -36,11 +37,11 @@ try {
     Expand-Archive -LiteralPath $runtimeArchive -DestinationPath $runtimeExtractDir
     $env:FLET_VIEW_PATH = $runtimeExtractDir
     & $flet pack (Join-Path $projectDir "dashboard.py") `
-        --name "ZenFlow" `
+        --name $releaseName `
         --product-name "ZenFlow" `
         --file-description "ZenFlow local task dashboard" `
-        --product-version "3.4.0" `
-        --file-version "3.4.0.0" `
+        --product-version "1.3.3" `
+        --file-version "1.3.3.0" `
         --company-name "ZenFlow" `
         --add-data "$(Join-Path $projectDir 'todo_data.json'):." `
         --distpath $releaseDir `
@@ -55,7 +56,7 @@ if ($packExitCode -ne 0) {
     throw "Flet packaging failed with exit code $packExitCode."
 }
 
-$executable = Join-Path $releaseDir "ZenFlow.exe"
+$executable = Join-Path $releaseDir "$releaseName.exe"
 if (-not (Test-Path $executable)) {
     throw "Packaging finished without creating $executable."
 }
@@ -63,7 +64,7 @@ if (-not (Test-Path $executable)) {
 $hash = (Get-FileHash $executable -Algorithm SHA256).Hash
 Set-Content `
     -LiteralPath (Join-Path $releaseDir "SHA256SUMS.txt") `
-    -Value "$hash  ZenFlow.exe" `
+    -Value "$hash  $releaseName.exe" `
     -Encoding ascii
 
 Write-Host "Release created: $executable"
